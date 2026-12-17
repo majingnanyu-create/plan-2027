@@ -1020,12 +1020,31 @@ function paintPanel(error) {
     <p>${esc(state)}</p>
     <dl class="sync-facts"><dt>数据仓库</dt><dd><a href="https://github.com/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}" target="_blank" rel="noopener">${esc(c.owner)}/${esc(c.repo)}</a></dd>
     <dt>上次同步</dt><dd>${esc(when(mem.pulledAt))}</dd><dt>待上传</dt><dd>${pending ? pending + ' 项改动' : '没有'}</dd></dl>
-    <div class="sync-row"><button type="button" class="sync-ghost" data-sync="edit">更换密钥</button><button type="button" class="sync-ghost" data-sync="close">关闭</button><button type="button" class="sync-primary" data-sync="now">立即同步</button></div>
+    <p class="sync-help">给另一台设备设置时：先点「复制密钥」，再在那台设备上打开同一个网址，把密钥粘贴进去。</p>
+    <div class="sync-row"><button type="button" class="sync-ghost" data-sync="copy">复制密钥</button><button type="button" class="sync-ghost" data-sync="edit">更换密钥</button><button type="button" class="sync-ghost" data-sync="close">关闭</button><button type="button" class="sync-primary" data-sync="now">立即同步</button></div>
   </div>`;
+}
+function copyNow(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+    (dlg && dlg.open ? dlg : document.body).append(ta);  // 弹窗打开时外面的元素不能选中，所以放进弹窗里
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
 }
 async function onAction(a) {
   if (a === 'close' || (a === 'back' && mem.cfg)) { editing = false; dlg.close(); return; }
   if (a === 'edit') { editing = true; paintPanel(''); return; }
+  if (a === 'copy') {
+    // 给另一台设备用：苹果设备之间可以直接在那台设备上粘贴（通用剪贴板）。
+    // 先在点击当下同步复制（Safari 只认这一刻），不行再用异步剪贴板接口。
+    const ok = copyNow(mem.cfg.token) || await navigator.clipboard.writeText(mem.cfg.token).then(() => true, () => false);
+    note(ok ? '密钥已复制，到另一台设备上粘贴' : '没能复制密钥，可以在 GitHub 上重新生成一个');
+    return;
+  }
   if (a === 'now') { phase = 'busy'; paintChip(); await sync(); paintPanel(''); if (!problem) note('已同步'); }
 }
 async function onConnect(form) {

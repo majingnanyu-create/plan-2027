@@ -1,6 +1,6 @@
 /* 离线缓存：页面本身存在设备上，没网也能打开；有网时后台取新版本。
    只缓存本站的文件，从不经手 GitHub API 的请求（那里有访问密钥和你的数据）。 */
-const VERSION = '6af2a31105';
+const VERSION = '556f03b774';
 const CACHE = 'plan2027-' + VERSION;
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'assets/wordmark-niandu-geo.png', 'assets/wordmark-jingjin-song.png'];
