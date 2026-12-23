@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-build="02dbae4daf">
+<html lang="zh-CN" data-build="6378a81df7">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aidUbyWoJt4YFPLf5WLSKKXp1yW7pptCBVAb+syNQ0w=' 'sha256-GQcEd7oOYvG2dBderhSDECO7PdX6wAWx2P+svdvYE5Q=' 'sha256-ic3jQgRjWCoCuxUlEztpuCildkpdIHkvCOWEuZVulsI=' 'sha256-wkgsWF0iFR4wbXEdiVwlzktuc3vKoKxqEEQyJrxaCDo='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aidUbyWoJt4YFPLf5WLSKKXp1yW7pptCBVAb+syNQ0w=' 'sha256-GQcEd7oOYvG2dBderhSDECO7PdX6wAWx2P+svdvYE5Q=' 'sha256-ic3jQgRjWCoCuxUlEztpuCildkpdIHkvCOWEuZVulsI=' 'sha256-I1YIjF7zdPtg//M3FS2asqKJ1i2bXRwWvDSmtzDlXuw='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>2027 年度计划</title>
@@ -3087,7 +3087,7 @@ function chapterTitle(k){
  return `<span class="ch-no">${no>0?no:esc(match[1])}</span>${esc(match[2])}`;
 }
 function loadLabel(k){
- const estimate=k.est===true||/^k-ph2[6-9]$/.test(k.id);
+ const estimate=k.est===true;
  return `<span class="pages"${estimate?' title="此章为估计页数"':''}>${pages(k)?(estimate?'约 ':'')+pages(k)+' 页':'页数待定'}</span>`;
 }
 function task(g,k,extra='',body='',kind='kr'){
