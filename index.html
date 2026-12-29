@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-build="6378a81df7">
+<html lang="zh-CN" data-build="40d8789b8a">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aidUbyWoJt4YFPLf5WLSKKXp1yW7pptCBVAb+syNQ0w=' 'sha256-GQcEd7oOYvG2dBderhSDECO7PdX6wAWx2P+svdvYE5Q=' 'sha256-ic3jQgRjWCoCuxUlEztpuCildkpdIHkvCOWEuZVulsI=' 'sha256-I1YIjF7zdPtg//M3FS2asqKJ1i2bXRwWvDSmtzDlXuw='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aidUbyWoJt4YFPLf5WLSKKXp1yW7pptCBVAb+syNQ0w=' 'sha256-rKJFd/k2kmETKcVBggAnhMeM6KSZiR8Pnu+2tL8wJtc=' 'sha256-ic3jQgRjWCoCuxUlEztpuCildkpdIHkvCOWEuZVulsI=' 'sha256-yiEMYVUEQ5lIXraDsYn35zz29DrZNHMtWGtGEuszsK4='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>2027 年度计划</title>
@@ -523,20 +523,30 @@ button[data-act="course-week"]{min-height:44px}
 .course-add b{display:block;font-size:16px}.course-add small{display:block;margin-top:2px;color:var(--sub)}
 .toc-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .toc-dates input{min-width:0;width:100%}
-@media(max-width:350px){.toc-dates{gap:8px}.toc-dates input{padding-inline:8px;font-size:15px}}
+@media(max-width:380px){.toc-dates{gap:8px}.toc-dates input[type=date]{padding-inline:8px}}
 .toc-check>.field{margin-top:14px}
-.toc-sum{display:grid;gap:4px;margin:16px 0 8px}
-.toc-sum p:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;color:var(--sub);font-size:14px}
+.toc-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px;margin:14px 0 8px}
+.toc-sum p{grid-column:1/-1}
+.toc-sum p:nth-last-child(2){grid-column:1}
+.toc-sum p:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;color:var(--sub);font-size:14px}
+.toc-sum>span{margin-right:37px;color:var(--sub);font-size:13px;line-height:1.5}
 .toc-sum b{color:var(--ink);font-size:17px}
 .toc-sum .warn{color:var(--amber)}
-.toc-row{display:flex;align-items:center;gap:6px;border-top:1px solid var(--stroke);min-height:52px}
-.toc-row input{border:0;background:none;padding:10px 0;border-radius:6px;min-width:0}
-.toc-row>input{flex:1;font-size:16px;text-overflow:ellipsis}
-.toc-pages{display:flex;align-items:center;gap:4px;color:var(--sub);font-size:14px;flex:none}
-.toc-pages input{width:42px;text-align:right;font-size:16px;color:var(--ink);appearance:textfield;-moz-appearance:textfield}
+.toc-rows{border-top:1px solid var(--stroke)}
+.toc-row,.toc-last{display:flex;align-items:center;min-height:48px}
+.toc-last{justify-content:space-between;padding-right:37px;color:var(--sub);font-size:15px;border-top:1px solid var(--stroke)}
+.toc-row input,.toc-last input{border:0;background:none;padding:10px 0;border-radius:6px;min-width:0}
+/* 点线只占章名余下的空间。编辑时把整栏还给输入框。 */
+.toc-row>input{order:-1;flex:0 1 var(--title-width);min-width:44px;font-size:16px;text-overflow:ellipsis}
+.toc-row>input:is(:focus,:placeholder-shown,:user-valid){flex-basis:100%}
+.toc-row::before{content:"";flex:1;margin:5px 0 0 4px;border-bottom:2px dotted var(--check);opacity:.45}
+.toc-pages{display:flex;align-items:center;flex:none;font-size:14px}
+.toc-pages input{width:44px;text-align:right;font:500 17px/1.4 var(--numeric);font-variant-numeric:tabular-nums;color:var(--ink);appearance:textfield;-moz-appearance:textfield}
 .toc-pages input::-webkit-inner-spin-button{appearance:none;margin:0}
-.toc-pages span{display:none;color:var(--faint)}.toc-pages.about span{display:inline}
-.toc-row .icon-btn{margin-right:-13px;color:var(--faint)}
+.toc-pages span{display:none}.toc-pages.about span{display:inline;margin-left:6px}
+.toc-pages.about,.toc-pages.about input{color:var(--amber);font-weight:600}
+.toc-pages.about{padding-left:10px;cursor:pointer}
+.toc-row .icon-btn{margin:0 -13px 0 6px;color:var(--faint)}
 .add-goal{padding-inline:8px;margin-right:-6px;color:var(--sub);font-weight:500}
 .goals-list{padding-block:18px 0}
 .quarters{display:flex;gap:1px}
@@ -811,13 +821,16 @@ input.year-range[type=range]{appearance:auto;background:none;padding:0;accent-co
 .reviewed{color:var(--brand);font-size:15px;min-height:58px}
 .reviewed .mark{width:21px;height:21px}
 .segment,.chapter-line,.focus-row{display:flex;align-items:center}
-.segment .byline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.segment .lesson{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
+.segment .byline{font-family:var(--numeric);line-height:1.45}
+.segment .byline .sep{display:inline-block;white-space:nowrap;margin:0 0 0 4px}
+.segment .read-tick{margin-left:0}
 .segment+.segment,.chapter-line+.chapter-line,.focus-row+.focus-row{border-top:1px solid var(--stroke)}
 .assignment,.chapter-line button:first-child,.focus-more{flex:1;min-width:0;text-align:left}
 .read-tick{display:flex;align-items:center;justify-content:center;align-self:stretch;flex:0 0 44px;margin-right:-10px;margin-left:4px}
 .read-tick .mark{width:24px;height:24px}
-.page-span{font-size:14px;white-space:nowrap;text-align:right;color:var(--brand);font-weight:500}
-.page-span small{display:block;margin-top:3px;font-size:13px}
+.page-span{flex:none;white-space:nowrap;text-align:right;color:var(--brand);font:600 16px/1.35 var(--numeric);font-variant-numeric:tabular-nums}
+.page-span small{display:block;margin-top:4px;font:400 13px/1.45 var(--sans)}
 .chapter-line button:first-child{display:flex;align-items:center;gap:12px;font-size:15px;padding:12px 0;min-height:56px;line-height:1.5}
 .chapter-line small{display:block;margin-top:3px}
 .read-state{display:grid;justify-items:end;gap:6px;font-size:13px;white-space:nowrap}
@@ -937,11 +950,12 @@ dialog::backdrop{background:#07173168}
  .review-entry{padding:11px 12px;gap:12px;min-height:62px;border-radius:12px}
  .review-entry .book.mini{width:27px}
  .review-entry small{font-size:12px}
- .segment .assignment{min-height:72px;padding:12px 0}
+ .segment .assignment{min-height:68px;padding:10px 0;gap:8px}
  .segment .assignment .book{width:33px}
  .daily .subtle .ico{width:17px}
  .segment .lesson,.focus-more b{font-size:15px;line-height:1.48}
- .page-span,.segment .pages{font-size:13px}
+ .page-span{font-size:14px}
+ .segment .pages{font-size:13px}
  .page-span small{font-size:12px}
  .read-tick .mark{width:23px;height:23px}
  .chapter-line .read-tick{margin-left:1px}
@@ -969,6 +983,21 @@ dialog::backdrop{background:#07173168}
  .course .next-date{margin:4px 0 9px}
  .memory-total{margin-top:7px}
  .course-list{margin-top:16px}
+}
+/* 页码始终连在一起，窄屏先收紧封面与文字的间距。 */
+@media(max-width:380px){
+ .toc-sum p:first-child{column-gap:7px;font-size:13px}
+ .toc-sum b{font-size:16px}
+ .segment .assignment{gap:7px}
+ .segment .lesson{font-size:14.5px;letter-spacing:-.025em}
+ .segment .byline .sep{margin-left:3px}
+ .page-span{font-size:13px}
+}
+@media(max-width:340px){
+ .segment .byline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .segment .byline .sep{margin-left:2px}
+ .segment .till{display:none}
+ .segment .assignment .book{margin-right:-2px}
 }
 @media(max-width:360px){
  :root{--gut:10px;--pad:13px}
@@ -1018,11 +1047,14 @@ dialog::backdrop{background:#07173168}
 .ch-heading h3{margin-top:2px;font-size:20px;line-height:1.42;letter-spacing:-.015em;text-wrap:pretty}
 .ch-heading small{color:var(--sub);font-size:14px}
 .ch-reader{border-radius:16px;background:var(--wash);padding:11px 15px 14px;color:var(--route-ink)}
-.ch-reader>.between{gap:6px;flex-wrap:wrap}
-.ch-position{font-size:15px;line-height:1.35}
-.ch-position b{font:650 31px/1.1 var(--numeric);color:var(--brand);vertical-align:-2px;letter-spacing:-.025em}
-.ch-position span{white-space:nowrap}
-.ch-finish{flex:none;gap:4px;color:var(--brand);font-size:14px;font-weight:550;padding:0 6px;margin-right:-6px;border-radius:10px}
+.ch-reader>.between{gap:6px}
+.ch-position{font-size:15px;line-height:1.3}
+.ch-position{display:flex;align-items:baseline;white-space:nowrap;min-height:44px;padding-top:6px}
+.ch-position .ch-page{border:0;border-bottom:1.5px dotted color-mix(in srgb,var(--brand) 45%,transparent);border-radius:0;background:none;box-sizing:content-box;min-width:0;min-height:0;height:31px;padding:0 1px;margin:0 6px;font:650 30px/31px var(--numeric);font-variant-numeric:tabular-nums;color:var(--brand);text-align:center}
+.ch-position .ch-page:focus{border-bottom-style:solid;border-bottom-color:var(--brand);outline:0;box-shadow:none}
+.ch-position .ch-page:read-only{border-bottom-color:transparent}
+.ch-position small{font-size:13px;color:var(--sub);margin-left:8px}
+.ch-finish{flex:none;gap:4px;color:var(--brand);font-size:14px;font-weight:550;border-radius:10px}
 .ch-finish[aria-pressed=true]{color:var(--success)}
 .ch-finish[aria-pressed=true] .ico{width:17px;height:17px;stroke-width:2.4;animation:pop .23s ease-out}
 .ch-finish:disabled{opacity:1}
@@ -1049,7 +1081,9 @@ dialog::backdrop{background:#07173168}
 .ch-history li:last-child{padding-right:0;border:0;margin:0}
 .ch-history time{color:var(--faint);font-size:12px}
 .ch-history b{font-weight:500}
-.ch-plan{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+.ch-plan{display:grid;grid-template-columns:minmax(134px,1.8fr) minmax(70px,1fr) minmax(0,1fr);gap:12px}
+.ch-plan input[type=number]{appearance:textfield;font-family:var(--numeric)}
+.ch-plan input[type=number]::-webkit-inner-spin-button{appearance:none;margin:0}
 .ch-plan input[type=date],.date-form input[type=date]{min-width:0;text-align:left}
 .ch-plan input::-webkit-date-and-time-value,.date-form input::-webkit-date-and-time-value{text-align:left;margin:0}
 .ch-plan input:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
@@ -1089,7 +1123,7 @@ dialog::backdrop{background:#07173168}
  .ch-reader{padding-inline:10px}
  .ch-position,.ch-finish{font-size:13px}
  .ch-position b{font-size:27px}
- .ch-plan{gap:8px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+ .ch-plan{gap:8px}
  .ch-plan input:not([type=checkbox]){padding-inline:8px}
  .date-entry{gap:9px}
  .date-count{min-width:65px}
@@ -1468,6 +1502,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
      rv   {'2027-01-20': 2}    当天复习的自评：2 记得，1 模糊，0 忘了
      note '…'                  自己写的疑点或自测问题，复习时先看到它
      from '2027-02-10'         重新排期的日子；这一章的计划量从这天起算，不从周一起算
+     at   227                  这一章从书上第几页开始（目录上印的页码）。只管显示：读到哪、排几页仍按章内页码算
    偏好放在 plan/main.prefs：{rest:[6], cap:6, review:true}，分别是休息日、每天最多复习几章、要不要复习。
    所有「状态」（读到哪、下次何时复习）都由这些记录推出来，不单独保存，多台设备合并后自然一致。 */
 (function (root) {
@@ -1491,6 +1526,8 @@ const maxDate = (a, b) => a > b ? a : b;
 const LISTS = ['g-bud', 'g-bud3'];                                         // 只列课程名的清单，不参与推算
 const isChapter = k => !!k && num(k.target) === 0 && isDate(k.due);
 const pages = k => Math.max(0, Math.round(num(k && k.pages)));
+/** 这一章从书上第几页开始；没记过就是 0，界面改说「本章第几页」。 */
+const bookStart = k => { const n = num(k && k.at); return Number.isInteger(n) && n > 0 && n < 100000 ? n : 0; };
 const doneOn = k => isDate(k.doneAt) ? k.doneAt : k.due;                   // 旧记录没有完成日，按截止日算
 const entries = m => m && typeof m === 'object' && !Array.isArray(m) ? Object.entries(m).filter(([d]) => isDate(d)).sort(([a], [b]) => a < b ? -1 : 1) : [];
 const position = (k, day) => { let at = 0; for (const [d, n] of entries(k.log)) if (!day || d <= day) at = Math.max(0, Math.round(num(n))); return at; };
@@ -1851,26 +1888,41 @@ function rising(xs, strict, weight) {
   const out = []; for (let i = best.indexOf(Math.max(...best)); xs.length && i >= 0; i = prev[i]) out.unshift(xs[i]);
   return out;
 }
-/** 一段条目配一堆页码：顺序不变，允许漏掉几个条目或几个页码。章标题和它的第一节通常在同一页，靠这一点把错位拉回来。 */
-function align(items, nums) {
-  const M = items.length, K = nums.length, f = [], from = []; let best = {s: -Infinity, i: -1, j: -1};
-  for (let i = 0; i < M; i++) {
-    f[i] = []; from[i] = [];
+/** 一段条目配一堆页码：顺序不变，允许漏掉几个条目或几个页码。很多书的章标题和它下面的第一条在同一页，靠这一点把错位拉回来。
+    fits(i, v)：第 i 个条目能不能是第 v 页。same(kind)：这本书的「节」「一、」是不是和章标题同页，不是就不用这条线索。返回每个条目的 {v, gap}：gap 是换成别的页码、或者说它的页码漏掉了，总分会差多少。差得少就是两种都说得通，不能算认准。 */
+function align(items, nums, fits, same) {
+  const M = items.length, K = nums.length, W = 8, LOST = .9, SPARE = .7, f = [], g = [], from = [], tail = (i, j) => -(M - 1 - i) * LOST - (K - 1 - j) * SPARE;
+  const link = (a, b, i, j) => {
+    const near = a === i - 1, step = nums[j].v - nums[b].v, child = (items[i].kind === 'sec' || items[i].kind === 'sub') && same(items[i].kind);
+    return (near && items[a].kind === 'chap' && child ? (step === 0 ? .8 : step === 1 ? .1 : step === 2 ? -.3 : -2) : near && items[i].kind === 'chap' && items[a].kind !== 'part' && step === 0 ? -.5 : 0) - (i - a - 1) * LOST - (j - b - 1) * SPARE;
+  };
+  let best = {s: -Infinity, i: -1, j: -1};
+  for (let i = 0; i < M; i++) {                                              // f：配到这一对为止最好能得多少分
+    f[i] = Array(K).fill(-Infinity); from[i] = [];
     for (let j = 0; j < K; j++) {
-      let s = -(i * .9 + j * .7), p = null;
-      for (let a = Math.max(0, i - 8); a < i; a++) for (let b = Math.max(0, j - 8); b < j; b++) {
-        const near = a === i - 1, step = nums[j].v - nums[b].v;
-        const hint = near && items[a].kind === 'chap' && items[i].kind === 'sec' ? (step === 0 ? .8 : step === 1 ? .1 : step === 2 ? -.3 : -2) : near && items[i].kind === 'chap' && items[a].kind !== 'part' && step === 0 ? -.5 : 0;
-        const v = f[a][b] - (i - a - 1) * .9 - (j - b - 1) * .7 + hint;
-        if (v > s) { s = v; p = [a, b]; }
-      }
-      f[i][j] = s + 1; from[i][j] = p;
-      const all = f[i][j] - (M - 1 - i) * .9 - (K - 1 - j) * .7; if (all > best.s) best = {s: all, i, j};
+      if (!fits(i, nums[j].v)) continue;
+      let s = -(i * LOST + j * SPARE), p = null;
+      for (let a = Math.max(0, i - W); a < i; a++) for (let b = Math.max(0, j - W); b < j; b++) { const v = f[a][b] + link(a, b, i, j); if (v > s) { s = v; p = [a, b]; } }
+      f[i][j] = s + 1; from[i][j] = p; if (f[i][j] + tail(i, j) > best.s) best = {s: f[i][j] + tail(i, j), i, j};
     }
   }
-  const out = Array(M).fill(null); for (let at = best.i < 0 ? null : [best.i, best.j]; at; at = from[at[0]][at[1]]) out[at[0]] = nums[at[1]].v;
+  const none = Array(M).fill(-Infinity), out = Array(M).fill(null); if (best.i < 0) return out;
+  for (let i = M - 1; i >= 0; i--) {                                         // g：从这一对往后最好还能得多少分；none：跳过某个条目时的最高分
+    g[i] = Array(K).fill(-Infinity);
+    for (let j = K - 1; j >= 0; j--) {
+      if (f[i][j] === -Infinity) continue;
+      let s = tail(i, j); for (let c = i + 1; c < M; c++) none[c] = Math.max(none[c], f[i][j] + s);
+      for (let c = i + 1; c < Math.min(M, i + W + 1); c++) for (let d = j + 1; d < Math.min(K, j + W + 1); d++) if (f[c][d] > -Infinity) { const v = link(i, j, c, d) + 1 + g[c][d]; if (v > s) s = v; for (let x = i + 1; x < c; x++) none[x] = Math.max(none[x], f[i][j] + v); }
+      g[i][j] = s; for (let c = 0; c < i; c++) none[c] = Math.max(none[c], 1 + s - (i * LOST + j * SPARE));
+    }
+  }
+  for (let at = [best.i, best.j]; at; at = from[at[0]][at[1]]) {
+    const [i, j] = at, v = nums[j].v; let other = none[i]; for (let d = 0; d < K; d++) if (nums[d].v !== v) other = Math.max(other, f[i][d] + g[i][d]);
+    out[i] = {v, gap: best.s - other};
+  }
   return out;
 }
+const GAP = 1.2, WIDE = 1.6;                                                 // 差到这么多，才算只有一种说得通；这一列漏过条目或页码的话，就可能还漏了别的，要差得更多
 const NO = '[一二三四五六七八九十百零〇两\\d]+', EDGE = /^[\s.．。…⋯‥·•・:：,，、;；\-–—_~*|]+|[\s.．。…⋯‥·•・:：,，、;；\-–—_~*|]+$/g;
 const TOC = new RegExp([
   `(第\\s*(${NO})\\s*章|^[ \\t]*第\\s*(${NO})\\s*[草童竟](?=[\\s\\u4e00-\\u9fff]))`,                                   // 1 章（「章」常被认成「草」）；2、3 章号
@@ -1893,28 +1945,31 @@ function tocToken(m, src) {
   if (m[1] && /[\u4e00-\u9fff]/.test(last) && !/[ \t]/.test(src[end] || '')) return null;                              // 粘在上一行后面的章标题，后面会跟着空格
   if (m[11] && last === '第') return null;
   if (m[6]) return {kind: 'part', n: m[7] ? ordinal(m[7]) : '上中下'.indexOf(m[8]) + 1, name: m[6].replace(/\s/g, ''), at, end};
-  return {kind: m[1] ? 'chap' : m[4] ? 'sec' : m[9] ? 'intro' : m[10] ? 'tail' : 'sub', n: m[1] ? ordinal(m[2] || m[3]) : m[4] ? ordinal(m[5]) : 0, at, end};
+  return {kind: m[1] ? 'chap' : m[4] ? 'sec' : m[9] ? 'intro' : m[10] ? 'tail' : 'sub', n: m[1] ? ordinal(m[2] || m[3]) : m[4] ? ordinal(m[5]) : m[11] ? ordinal(m[11].slice(0, -1)) : 0, at, end};
 }
 /** 行末页码的其他写法统一成一个数：「(9)」「P9」「9-14」「第9页」。多数行都这么写才算，免得误伤标题里的「p53」。
     「8页」说的是这一章有多少页，这时 unit 为 true。 */
 function plainNumbers(src) {
-  let lines = src.split('\n').map(l => l.trimEnd()), stop = 0;
+  let lines = src.split('\n').map(l => l.trimEnd()), stop = 0; const ends = new Map();
   const heads = lines.filter(l => /^\s*第.{1,4}章/.test(l)).length;
-  const swap = (re, to) => { const hit = lines.filter(l => re.test(l)).length; if (hit < 2 || hit < heads * .5 || hit < lines.filter(l => /\d\D{0,2}$/.test(l)).length * .6) return false; lines = lines.map(l => l.replace(re, to)); return true; };
+  const swap = (re, to) => { const hit = lines.filter(l => re.test(l)).length; if (hit < 2 || hit < heads * .5 || hit < lines.filter(l => /\d\D{0,2}$/.test(l)).length * .6) return false; lines = lines.map((l, i) => l.replace(re, typeof to === 'string' ? to : (...m) => to(i, ...m))); return true; };
   swap(/\(\s*([Pp]?\.?\s*\d{1,4}(?:\s*[-–—~]\s*\d{1,4})?)\s*\)$/, ' $1'); swap(/第\s*(\d{1,4})\s*页$/, ' $1');
   const unit = swap(/(\d{1,4})\s*页$/, ' $1');
   swap(/(^|[^A-Za-z\d])[Pp]\s*\.?\s*(\d{1,4}(?:\s*[-–—~]\s*\d{1,4})?)$/, '$1 $2');
-  swap(/(\d{1,4})\s*[-–—~]\s*(\d{1,4})$/, (m, a, b) => { if (Number(b) < Number(a)) return m; stop = Math.max(stop, Number(b) + 1); return ' ' + a; });
-  return {src: lines.join('\n') + (stop ? '\n附录 ' + stop : ''), unit};
+  swap(/(\d{1,4})\s*[-–—~]\s*(\d{1,4})$/, (i, m, a, b) => { if (Number(b) < Number(a)) return m; ends.set(i, Number(b)); stop = Math.max(stop, Number(b) + 1); return ' ' + a; });
+  return {src: lines.join('\n') + (stop ? '\n附录 ' + stop : ''), unit, ends};
 }
 /** 目录文字 → 章节。认得相册里长按拷贝出来的文字：几行粘在一起、页码单独成堆、照片顺序颠倒、同一页拍了两次都可以。
     每一篇都从第一章重新编号的书（内科学、诊断学、上下篇），章连同它所在的篇一起认。没有「第几章」的目录，每行算一章。
-    返回 {rows: [{t, pages, about, key, hole}], missing: [目录里没出现的章号], paged: 有没有认出页码}。
-    about 表示页数是推算的；没出现的章用「第二十七章」这样的空标题占位，hole 是它的章号（分篇编号的书带上篇名）。 */
+    返回 {rows: [{t, start, sure, stop, pages, about, key, hole}], missing: [目录里没出现的章号], paged: 有没有认出页码,
+         starts: 页码是不是起始页, last: 最后一章到第几页, lastSure}。
+    start 是这一章从书上第几页开始，sure 表示目录上确实是这么写的，不 sure 的是推算的；about 表示页数是推算的。stop 是目录写明的最后一页，多数目录没有。
+    没出现的章用「第二十七章」这样的空标题占位，hole 是它的章号（分篇编号的书带上篇名）。 */
 function parseToc(text) {
-  const {src, unit} = plainNumbers(String(text || '').slice(0, 60000).normalize('NFKC').replace(/[葯薬]/g, '药').replace(/[剤劑]/g, '剂').replace(/袪/g, '祛').replace(/結/g, '结').replace(/\r/g, ''));
+  const {src, unit, ends} = plainNumbers(String(text || '').slice(0, 60000).normalize('NFKC').replace(/[葯薬]/g, '药').replace(/[剤劑]/g, '剂').replace(/袪/g, '祛').replace(/結/g, '结').replace(/\r/g, ''));
   let tokens = [...src.matchAll(TOC)].map(m => tocToken(m, src)).filter(Boolean);
   tokens = tokens.filter((t, i) => !(t.kind === 'intro' && tokens[i - 1]?.kind === 'chap' && !src.slice(tokens[i - 1].end, t.at).trim()));    // 「第一章」下一行的「绪论」是它的标题
+  if (ends.size) { let line = 0, at = 0; for (const t of tokens) { for (; at < t.at; at++) if (src[at] === '\n') line++; if (t.num && ends.has(line)) t.stop = ends.get(line); } }      // 「11-17」：这一章到第 17 页为止
   const byChapter = tokens.some(t => t.kind === 'chap');
   if (!byChapter) {
     tokens = []; let n = 0;
@@ -1938,17 +1993,37 @@ function parseToc(text) {
     for (const l of src.slice(at, tokens[j]?.at ?? src.length).split('\n')) { const m = l.match(/^(.*[\u4e00-\u9fff].*?)[\s.．。…⋯‥·•・]*?(\d{1,4})\s*$/), t = m ? m[1].replace(EDGE, '').slice(0, 60) : ''; if (t.length > 1) rows.push({kind: 'loose', n: 0, t, v: Number(m[2]), sure: 3, at, end: at + l.length}); at += l.length + 1; }
     if (rows.length > 1 && rows.every((x, k) => !k || x.v >= rows[k - 1].v)) tokens.splice(i + 1, j - i - 1, ...tokens.slice(i + 1, j).filter(x => x.at < from), ...rows);
   }
-  // 条目后面只跟着一个页码，就是它自己的；连着好几个，就是前面那一段条目的，按顺序对上
-  let open = [];
+  // 条目后面只跟着一个页码，就是它自己的；连着好几个，就是前面那一段条目的，按顺序对上。单独一行的数字，前面又不止一条在等，就说不准是谁的
+  let open = []; const blocks = [];
   for (let i = 0; i < tokens.length;) {
     if (!tokens[i].num) { open.push(tokens[i++]); continue; }
     let j = i; while (j < tokens.length && tokens[j].num) j++;
     const run = tokens.slice(i, j); i = j;
-    if (run.length === 1 && open.length) { const it = open.at(-1); if (it.v === undefined) Object.assign(it, {v: run[0].v, sure: 3, glued: run[0].glued}); continue; }
-    const wait = open.filter(x => x.v === undefined).slice(-90), nums = rising(run.slice(0, 120), false, () => 1); open = [];
+    if (run.length === 1 && open.length) {
+      const it = open.at(-1), alone = open.at(-2)?.v !== undefined || open.length < 2 || it.end === undefined || !src.slice(it.end, run[0].at).includes('\n');
+      if (it.v === undefined) Object.assign(it, {v: run[0].v, stop: run[0].stop, sure: alone ? 3 : 2, glued: run[0].glued, digits: run[0]}); continue;
+    }
+    // 「白细胞介素2」这样以数字结尾的标题，后面另有整列页码：粘着的数字还给标题，才对得上个数
+    const stuck = open.filter(x => x.glued), blank = open.filter(x => x.v === undefined), bare = blank.length, astray = stuck.some(x => Math.abs(run.filter(q => q.v <= x.v).length - blank.filter(y => y.at < x.at).length) > 1), lead = run[0].glued ? 1 : 0, miss = ([cut, free]) => Math.abs(run.length - cut - bare - free);
+    const [cut, free] = (astray ? [[0, stuck.length], [lead, stuck.length]] : [[0, 0], [0, stuck.length], [lead, 0], [lead, stuck.length]]).reduce((p, q) => miss(q) < miss(p) ? q : p), back = [...(free ? stuck.map(x => x.digits) : []), ...(cut ? [run.shift()] : [])];
+    if (free) for (const x of stuck) Object.assign(x, {v: undefined, sure: undefined, glued: false}); if (back.length) { tokens = tokens.filter(t => !back.includes(t)); i -= back.length; }
+    // 前后两条都有了页码，它就只能是夹在中间的数：没印页码的章，不会再去抢后面几节的。只有一边有页码时不算数，那可能是另一张照片上的
+    const nums = rising(run.slice(0, 120), false, () => 1), after = []; for (let k = open.length - 1, v; k >= 0; k--) { after[k] = v; v = open[k].v ?? v; }
+    let before; const room = new Map(); open.forEach((x, k) => { if (x.v !== undefined) before = x.v; else room.set(x, before <= after[k] ? [before, after[k]] : [0, Infinity]); });
+    const fits = (x, v) => v >= room.get(x)[0] && v <= room.get(x)[1], wait = [...room.keys()].filter(x => nums.some(q => fits(x, q.v))).slice(-90); open = [];
     if (!wait.length) continue;
-    const off = Math.abs(nums.length - wait.length), sure = off < 2 ? 2.5 : off <= Math.max(2, wait.length * .3) ? 1.8 : .8;
-    align(wait, nums).forEach((v, k) => { if (v !== null) Object.assign(wait[k], {v, sure}); });
+    // 双栏的目录按行拷出来是「第一章 第三章／第二章 第四章」，页码却是从小到大一列：先按章号排好
+    const beside = wait.some((x, k) => k && x.n - wait[k - 1].n > 1 && !src.slice(wait[k - 1].end, x.at).includes('\n')) && wait.every(x => x.kind === 'chap'); if (beside) wait.sort((a, b) => a.n - b.n);
+    const pair = same => align(wait, nums, (k, v) => fits(wait[k], v), same), on = pair(() => true), off = pair(() => false);
+    blocks.push({wait, nums, pair, on, off, even: nums.length === wait.length, whole: nums.length === wait.length && on.every(Boolean) && off.every(Boolean), guess: beside || back.length > 0 || stuck.length > 0, close: Math.abs(nums.length - wait.length) <= Math.max(2, wait.length * .3)});
+  }
+  // 这本书的「第一节」「一、」是不是和章标题同一页：只看不靠这条线索也能确定的地方
+  const settled = new Map(); for (const b of blocks) b.wait.forEach((x, k) => { const p = b.off[k], q = b.on[k]; if (b.close && p && q && p.v === q.v && Math.min(p.gap, q.gap) >= GAP) settled.set(x, p.v); });
+  const pageOf = x => x.sure === 3 ? x.v : settled.get(x), steps = {sec: [], sub: []}, heads = tokens.filter(t => !t.num); heads.forEach((c, i) => { const h = heads[i - 1]; if (h?.kind === 'chap' && steps[c.kind] && pageOf(h) && pageOf(c)) steps[c.kind].push(pageOf(c) - pageOf(h)); });
+  const share = kind => steps[kind].length < 3 ? null : steps[kind].filter(d => !d).length / steps[kind].length, level = kind => share(kind) === 1;
+  for (const b of blocks) {
+    const known = kind => share(kind) === null ? null : share(kind) > .85, a = b.pair(k => known(k) ?? !b.even), z = ['sec', 'sub'].some(k => known(k) === null && b.wait.some(x => x.kind === k)) ? b.pair(k => known(k) ?? b.even) : a;     // 看不出来时：个数正好就按顺序配，不然靠这条线索；两种不一样，都不算认准
+    b.wait.forEach((x, k) => { const p = a[k], q = z[k]; if (p) Object.assign(x, {v: p.v, stop: b.nums.find(o => o.v === p.v)?.stop, sure: !b.close ? .8 : b.guess || q?.v !== p.v || Math.min(p.gap, q.gap) < (b.whole ? GAP : WIDE) ? 1.8 : 2.5}); });
   }
   const items = tokens.filter(t => !t.num), found = [];
   const titleOf = (h, from = h.end) => {
@@ -1972,9 +2047,11 @@ function parseToc(text) {
     // 「总论」下面从第一章编起：它和「各论」一样是大标题，不是一章
     if (h.kind === 'intro' && /^\s*总论/.test(src.slice(h.at, h.end))) { const q = items[i + 1]; if (q?.kind === 'chap' && q.n === 1 && (!h.v || !q.v || q.v - h.v < 3 || /^\s*各论/m.test(src))) return; }
     let {v, sure = 0} = h;
-    if (byChapter && sure < 2) { const s = items[i + 1]; if (s && s.v !== undefined && (s.kind === 'sec' || s.kind === 'sub') && s.sure > sure) { v = s.v; sure = s.sure - .5; } }   // 章标题没有页码，用它第一节的
+    if (byChapter && sure < 2) {                                              // 章标题没有页码，或者说不准：看它下面第一条的。只有「第一节」「一、」才和章标题挨着
+      const s = items[i + 1]; if (s && s.v !== undefined && (s.kind === 'sec' || s.kind === 'sub') && s.sure > sure && (s.n === 1 || v === undefined)) { sure = s.n !== 1 ? Math.min(1, s.sure) : level(s.kind) && (v ?? s.v) === s.v ? s.sure : Math.min(1.8, s.sure); v = s.v; }
+    }
     const mine = cut && (part.v && v ? v >= part.v && v - part.v < 12 : true) && h.n < (part.v && v ? 3 : 2) ? part : null; if (mine) mine.used = true;
-    found.push({n: h.n, t: h.t ?? titleOf(h, h.kind === 'intro' ? h.at : h.end), v, sure, glued: h.glued, part: mine}); cut = false;
+    found.push({n: h.n, t: h.t ?? titleOf(h, h.kind === 'intro' ? h.at : h.end), v, stop: v === h.v ? h.stop : undefined, sure, glued: h.glued, part: mine}); cut = false;
   });
   let list = found, split = false;
   if (byChapter) {
@@ -1999,7 +2076,7 @@ function parseToc(text) {
       if (a.part && b.part && a.part.n !== b.part.n) return 'other';
       return both.filter(([x, y]) => twin(x, y)).length >= both.length * .6 ? 'same' : both.length > 1 || both[0][0].n === 1 ? 'other' : 'odd';     // 只重叠一章、又对不上，多半是认错了字
     };
-    const once = xs => { const out = []; for (const x of xs) { const old = out.find(o => o.n === x.n && (x.n || (o.whole === x.whole && alike(o.t, x.t)))); if (!old) out.push({...x}); else if (alike(old.t, x.t) ? (x.t.length > 1 && x.sure > old.sure) || old.t.length < 2 : x.run.xs.length > old.run.xs.length) Object.assign(old, {t: x.t.length > 1 ? x.t : old.t, v: x.v, sure: x.sure, run: x.run}); } return out.sort((a, b) => a.n - b.n); };
+    const once = xs => { const out = []; for (const x of xs) { const old = out.find(o => o.n === x.n && (x.n || (o.whole === x.whole && alike(o.t, x.t)))), clash = old && old.v !== x.v && old.sure >= 1.8 && x.sure >= 1.8; if (!old) out.push({...x}); else if (alike(old.t, x.t) ? (x.t.length > 1 && x.sure > old.sure) || old.t.length < 2 : x.run.xs.length > old.run.xs.length) Object.assign(old, {t: x.t.length > 1 ? x.t : old.t, v: x.v, stop: x.stop, sure: x.sure, run: x.run}); if (old && clash) old.sure = Math.min(old.sure, 1.8); } return out.sort((a, b) => a.n - b.n); };
     split = found.some(x => x.whole) || runs.some((a, i) => runs.slice(i + 1).some(b => versus(a, b) === 'other'));
     if (!split) list = once(found);
     else {
@@ -2023,7 +2100,7 @@ function parseToc(text) {
       for (const g of lost) { const can = fits(g), rivals = lost.filter(o => !o.part && fits(o).some(p => can.includes(p))); if (can.length === rivals.length) g.part = can[0]; }
       const page = g => { const vs = all(g).filter(x => x.sure >= 1.8).map(x => x.v).sort((a, b) => a - b); return vs[vs.length >> 1] || 0; }, place = g => found.indexOf(g.runs[0].xs[0]);
       const rank = groups.every(g => g.part) ? g => g.part.n : groups.every(page) ? page : back ? g => -place(g) : place;
-      list = groups.sort((a, b) => rank(a) - rank(b)).flatMap(g => once(all(g)).map(x => ({...x, g})));
+      list = groups.sort((a, b) => rank(a) - rank(b)).flatMap((g, i) => { g.no = i + 1; return once(all(g)).map(x => ({...x, g})); });
     }
   }
   // 目录里跳过去的章号，补上占位
@@ -2032,24 +2109,35 @@ function parseToc(text) {
   // 各篇都有的「总论」，后面注明是哪一篇的
   const where = x => split && x.n && x.g.part?.t && (x.hole || list.some(o => o.g !== x.g && o.n && o.t === x.t)) ? `（${x.g.part.t}）` : '';
   const chain = new Set(rising(list.filter(x => x.v > 0), true, x => x.sure || .1));
-  const rows = list.map(x => ({t: (byChapter && x.n ? `第${cnNumber(x.n)}章${x.t ? ' ' : ''}` : '') + x.t + (x.glued && !chain.has(x) ? x.v : '') + where(x), pages: null, about: false, key: `${split ? x.g.part?.n ?? '' : ''}:${x.n || x.t}`, hole: x.hole ? (where(x) ? `${x.g.part.t}第 ${x.n}` : x.n) : ''}));
-  const real = list.filter(x => !x.hole), own = real.filter(x => x.v && x.sure === 3), falls = real.filter((x, i) => i && x.v < real[i - 1].v).length;
-  if (unit ? own.length >= real.length * .6 : own.length === real.length && falls > 1 && falls >= (real.length - 1) * .25) list.forEach((x, i) => { if (x.v && x.sure === 3) rows[i].pages = x.v; });     // 写的是每章有几页，不是从第几页开始
+  const rows = list.map(x => ({t: (byChapter && x.n ? `第${cnNumber(x.n)}章${x.t ? ' ' : ''}` : '') + x.t + (x.glued && !chain.has(x) ? x.v : '') + where(x), start: null, sure: false, pages: null, about: false, key: `${split ? x.g.part?.n ?? '#' + x.g.no : ''}:${x.n || x.t}`, ...(chain.has(x) && x.stop >= x.v ? {stop: x.stop} : {}), hole: x.hole ? (where(x) ? `${x.g.part.t}第 ${x.n}` : x.n) : ''}));
+  const real = list.filter(x => !x.hole), own = real.filter(x => x.v && x.sure >= (unit ? 1.8 : 3)), falls = real.filter((x, i) => i && x.v < real[i - 1].v).length;
+  const counts = unit ? own.length >= real.length * .6 : own.length === real.length && falls > 1 && falls >= (real.length - 1) * .25;
+  const known = list.map(x => chain.has(x) ? x.v : null);                                    // 每章的起始页；书末的页码也认出来了，就多一项
+  if (counts) for (const x of own) rows[list.indexOf(x)].pages = x.v;     // 写的是每章有几页，不是从第几页开始
   else {
-    const tails = items.filter(t => t.kind === 'tail' && t.v).map(t => t.v), known = list.map(x => chain.has(x) ? x.v : null);
+    const tails = items.filter(t => t.kind === 'tail' && t.v).map(t => t.v);
     const last = known.findLastIndex(v => v !== null), end = last < 0 ? Infinity : Math.min(...tails.filter(v => v > known[last]));
     if (last >= 0 && last === rows.length - 1 && end - known[last] <= 120) known.push(end);
     for (let i = 0; i < known.length;) {
       if (known[i] === null) { i++; continue; }
       let j = i + 1; while (j < known.length && known[j] === null) j++; if (j >= known.length) break;
       const span = known[j] - known[i], n = j - i, shaky = n > 1 || list[i].sure < 1.8 || (list[j] && list[j].sure < 1.8);
-      for (let k = 0; k < n; k++) Object.assign(rows[i + k], {pages: Math.max(1, Math.round(span * (k + 1) / n) - Math.round(span * k / n)), about: shaky});
+      if (n === 1 && rows[i].stop < known[j]) Object.assign(rows[i], {pages: rows[i].stop - known[i] + 1, about: list[i].sure < 1.8});
+      else for (let k = 0; k < n; k++) Object.assign(rows[i + k], {pages: Math.max(1, Math.round(span * (k + 1) / n) - Math.round(span * k / n)), about: shaky});
       i = j;
     }
   }
   const sized = rows.filter(r => r.pages), mean = sized.length ? Math.max(1, Math.round(sum(sized, r => r.pages) / sized.length)) : 0, paged = sized.length * 2 >= rows.length && rows.length > 0;
   rows.forEach((r, i) => { if (paged) { if (!r.pages) Object.assign(r, {pages: mean, about: true}); } else if (list[i].glued && chain.has(list[i])) r.t += list[i].v; });      // 没有页码的目录里，标题末尾的数字留着
-  return {rows, missing, paged};
+  // 整段页码可能一起错开一行：相减算出的页数看不出问题，起始页却会差一两页。所以紧跟在标题后面、或者个数对得上的才算认准，其余的先推一个，留给人对照目录改
+  const starts = paged && !counts; let last = 0;
+  if (starts) {
+    const head = known.findIndex(v => v !== null);
+    rows.forEach((r, i) => { if (i >= head) Object.assign(r, known[i] ? {start: known[i], sure: list[i].sure >= 2.5} : {start: rows[i - 1].start + rows[i - 1].pages}); });
+    for (let i = head - 1; i >= 0; i--) rows[i].start = Math.max(1, rows[i + 1].start - rows[i].pages);
+    last = rows.at(-1).start + rows.at(-1).pages - 1;
+  }
+  return {rows, missing, paged, starts, last, lastSure: starts && known.length > rows.length};
 }
 /** 把一串章节按页数铺到 from–to，按周收口（截止日落在周日，不超过 to）。返回和 list 等长的 [{due, from?}]。 */
 function layout(list, from, to, rest = []) {
@@ -2212,7 +2300,7 @@ function boxOf(part, w) {
   return {corners: c, ratio, area, edge: a + b + d + e, lying, skew};
 }
 
-const api = {key, local, add, gap, weekday, monday, isDate, isChapter, pages, doneOn, readThrough, readBefore, readOn, left, setRead, toggleDone, chaptersOf, coursesOf, prefs, spread, seasons, term, dayPlan,
+const api = {key, local, add, gap, weekday, monday, isDate, isChapter, pages, bookStart, doneOn, readThrough, readBefore, readOn, left, setRead, toggleDone, chaptersOf, coursesOf, prefs, spread, seasons, term, dayPlan,
   STEPS, GRADES, reviewState, reviews, reviewForecast, replan, applyReplan, undoReplan, parseToc, layout, cnNumber, findBook, straighten, shrink, year, quarterOf, focus, dates, mode, LISTS};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlanCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3090,6 +3178,16 @@ function loadLabel(k){
  const estimate=k.est===true;
  return `<span class="pages"${estimate?' title="此章为估计页数"':''}>${pages(k)?(estimate?'约 ':'')+pages(k)+' 页':'页数待定'}</span>`;
 }
+// 记过起始页的章写书上印的页码，翻开就能读；没记过的说明是本章的第几页，免得两种看混。
+const bookPage=(k,n)=>C.bookStart(k)?C.bookStart(k)+n-1:n;
+// 估算的章不知道到哪一页为止，只说从哪一页读起
+const openEnd=(k,to)=>!!k.est&&to>=pages(k);
+// 今天已经读了一部分，就从下一页写起，翻开接着读
+const resume=x=>x.now>=x.from&&!x.done?x.now+1:x.from;
+function pageSpan(k,from,to){
+ const a=bookPage(k,from),b=bookPage(k,to);
+ return esc(`${C.bookStart(k)?'':'本章'}第 ${openEnd(k,to)?a+' 页起':(a===b?a:a+'–'+b)+' 页'}`);
+}
 function task(g,k,extra='',body='',kind='kr'){
  const done=!!k.done,token=kind+':'+g.id+':'+k.id,tag=readOnly?'div':'button';
  return `<${tag} class="task ${extra}${done?' done':''}${flash===token?' fresh':''}" ${readOnly?'':`data-act="${kind}" ${attrId(g.id)} data-kr="${esc(k.id)}" aria-pressed="${done}"`}>${mark(done)}<span class="tasktext">${body||(isChapter(k)?chapterTitle(k):esc(k.t))}</span>${isChapter(k)?loadLabel(k):''}${readOnly?`<span class="sr-only">${done?'完成':'未完成'}</span>`:''}</${tag}>`;
@@ -3103,22 +3201,24 @@ function tickChapter(g,k,part=null){
  return readOnly?`<span class="read-tick">${mark(done)}</span>`:`<button type="button" class="read-tick" data-act="read" ${attrs} ${part?`data-from="${part.from}" data-to="${part.to}"`:''} aria-pressed="${done}" aria-label="${done?'撤回':'读完'}${action}，${esc(k.t)}">${mark(done)}</button>`;
 }
 function segmentRow(x){
- const {g,k,from,to,whole,now,done,bonus}=x;
- const active=now>=from&&!done;
- const sub=bonus?'额外阅读':active?'已读至第 '+now+' 页':k.due<day?'待补':k.due===day?'今天截止':md(local(k.due))+'截止';
+ const {g,k,from,to,whole,finishes,size,now,done,bonus}=x,at=C.bookStart(k),active=now>=from&&!done;
+ const amount=(whole?'整章':bonus?'共':from===1?'先读':finishes?'余下':'续读')+(finishes&&k.est?'约 ':' ')+size;
+ const detail=active?(at?'读到第 '+bookPage(k,now):'已读 '+now):amount;
+ const span=size&&(at||active||!whole)?`<span class="page-span">${pageSpan(k,resume(x),to)}<small>${esc(detail)} 页</small></span>`:loadLabel(k);
+ const sub=bonus?'额外阅读':k.due<day?'待补':k.due===day?'今天截止':esc(stamp(local(k.due)))+'<span class="till"> 截止</span>';
  return `<div class="segment${done?' complete':''}${flash==='read:'+g.id+':'+k.id?' fresh':''}">
  <button type="button" class="assignment" data-act="chapter" ${chapterAttrs(g,k)}>
- ${cover(g)}<span class="fill"><span class="lesson">${esc(chapterName(k))}</span><span class="byline">${esc(courseName(g))}<span class="sep">·</span>${esc(sub)}</span></span>
- ${whole?loadLabel(k):`<span class="page-span">第 ${from}–${to} 页<small>共 ${pages(k)} 页</small></span>`}</button>${tickChapter(g,k,x)}</div>`;
+ ${cover(g)}<span class="fill"><span class="lesson">${esc(chapterName(k))}</span><span class="byline">${esc(courseName(g))}<span class="sep">· ${sub}</span></span></span>
+ ${span}</button>${tickChapter(g,k,x)}</div>`;
 }
 function memoryDots(r){
  return `<span class="memory-dots" aria-label="${r.mastered?'已掌握':'复习 '+r.step+' / '+r.total+' 档'}">${repeat(r.total,i=>`<i class="${i<r.step?'set':''}"></i>`)}</span>`;
 }
 function chapterRow(g,k,withDates=false,continuation=false){
  const part=!continuation&&dailyPlan.items.find(x=>x.g.id===g.id&&x.k.id===k.id&&!x.whole&&!x.bonus);
- const r=prefs.review?C.reviewState(k):null,read=C.readThrough(k);
+ const r=prefs.review?C.reviewState(k):null,read=C.readThrough(k),onward=continuation&&C.bookStart(k)&&pages(k)>read;      // 「还想继续」的章：马上就要读，写明翻到哪一页
  return `<div class="chapter-line${k.done?' complete':''}${flash==='read:'+g.id+':'+k.id?' fresh':''}">
- <button type="button" data-act="chapter" ${chapterAttrs(g,k)}><span class="fill">${chapterTitle(k)}${part?`<small class="green">${firstWeek?'首日':'今天'}第 ${part.from}–${part.to} 页</small>`:''}${withDates?`<small class="${!k.done&&k.due<day?'warn':''}">${esc(md(local(k.due)))}截止</small>`:''}</span>
+ <button type="button" data-act="chapter" ${chapterAttrs(g,k)}><span class="fill">${chapterTitle(k)}${part?`<small class="green">${firstWeek?'首日':'今天'}${openEnd(k,part.to)?'从':'读'}${pageSpan(k,resume(part),part.to)}</small>`:onward?`<small class="green">${pageSpan(k,read+1,pages(k))}</small>`:''}${withDates?`<small class="${!k.done&&k.due<day?'warn':''}">${esc(md(local(k.due)))}截止</small>`:''}</span>
  <span class="read-state">${!k.done&&read?`<span class="green">${read} / ${pages(k)} 页</span>`:loadLabel(k)}${r?memoryDots(r):''}</span></button>${tickChapter(g,k,part)}</div>`;
 }
 function taskGroups(items,withDates=false){
@@ -3163,7 +3263,7 @@ function dailyInfo(){
  const {off,items,read,left}=dailyPlan;
  openModal({kind:'daily',title:'今日安排',live:true,body:()=>`<div class="daily-notes">
  ${items.length?`<h3>${firstWeek?'首日计划读 '+dailyPlan.size+' 页':'已读 '+read+' 页，清单还剩 '+left+' 页'}</h3>`:''}
- <p>${off?'今天是休息日。':mode==='between'?'这段时间没有新课，留给本季目标。'+(readOnly?'':'想提前学下一门，在课程页点「添加课程」。'):'按本周剩下的页数和学习日安排。先补到期的章节，长章分几天读。'}</p>
+ <p>${off?'今天是休息日。':mode==='between'?'这段时间没有新课，留给本季目标。'+(readOnly?'':'想提前学下一门，在课程页点「添加课程」。'):'按本周剩下的页数和学习日安排。先补到期的章节，长章分几天读。'+(items.some(x=>C.bookStart(x.k))?'第几页写的是书上印的页码。':'')}</p>
  ${prefs.review?`<p>每天最多复习 ${prefs.cap} 章，其余顺延。每次自评后，按记忆情况安排下一次。</p>`:''}
  ${readOnly?'':`<button class="btn" type="button" data-act="settings">${icon('manage')}学习设置</button>`}</div>`});
 }
@@ -3191,7 +3291,7 @@ function habitCard(){
  <div class="check-strip">${habits.map(h=>{
  const yes=h.days?.[day]===1,sym=habitIcon(h),hit=week.filter(d=>h.days?.[d]===1).length;
  return `<${tag} class="check-item${yes?' active':''}${flash==='habit:'+h.id?' fresh':''}" ${allowed?`data-act="habit" ${attrId(h.id)} aria-pressed="${yes}"`:''} aria-label="${esc(h.name)}，本周 ${hit} / ${num(h.per)} 次">
- <span class="glyph ${sym}">${yes?icon('tick'):icon(sym)}</span><span>${esc(h.name)}</span>
+ <span class="glyph${sym==='habit'?'':' '+sym}">${yes?icon('tick'):icon(sym)}</span><span>${esc(h.name)}</span>
  <span class="weekdots" aria-hidden="true">${week.map(d=>`<i class="${h.days?.[d]===1?'filled':''} ${day===d?'now':''}"></i>`).join('')}</span></${tag}>`;
  }).join('')}</div>${habits.length?'':empty('还没有习惯')}</section>`;
 }
@@ -4152,10 +4252,43 @@ async function replaceCover(id,b64,done){
  coverUndo={id,was};shot=null;dismiss(true);toast(done,'undo-cover');
 }
 let courseDraft=null;
-const tocRow=x=>`<div class="toc-row" data-row="${esc(x.id)}"><input data-toc="t" aria-label="章节名称" value="${esc(x.t)}" placeholder="章节名称" maxlength="80">
- <label class="toc-pages${x.about?' about':''}"><span>约</span><input data-toc="pages" type="number" inputmode="numeric" min="1" max="999" step="1" aria-label="页数" value="${num(x.pages)||''}" placeholder="–">页</label>${smallButton('toc-remove','close','移除这一章')}</div>`;
+// 目录上有起始页，每行就列那个数，对照着看一眼就行；目录里没有页码的，才填每章有几页。
+const kept=()=>courseDraft.rows.filter(x=>!x.gone);
+// 什么都没填的一行不算一章：刚添加的，或者章名和起始页都清空了的
+const filled=x=>!!(x.t.trim()||x.start||x.pages&&!(x.key&&courseDraft.starts));
+const tocNumber=(unsure,label,attrs,value)=>`<label class="toc-pages${unsure?' about':''}"><span>约</span><input ${attrs} type="number" inputmode="numeric" min="1" max="${courseDraft.starts?9999:999}" step="1" aria-label="${esc(label)}" value="${esc(num(value)||'')}" placeholder="–"></label>`;
+function tocRow(x){
+ const number=courseDraft.starts?tocNumber(x.start&&!x.sure,'从第几页开始','data-toc="start"',x.start):tocNumber(x.about,'页数','data-toc="pages"',x.pages);
+ return `<div class="toc-row" data-row="${esc(x.id)}"><input data-toc="t" aria-label="章节名称" value="${esc(x.t)}" style="--title-width:${esc(textWidth(x.t)+.25)}em" placeholder="章节名称" maxlength="80">
+ ${number}${smallButton('toc-remove','close','移除这一章')}</div>`;
+}
+// 书里的先后：认出来的照目录的顺序，自己加的章按起始页插进去
+function bookOrder(){
+ const d=courseDraft,out=d.rows.filter(x=>x.key);
+ for(const x of d.rows.filter(x=>!x.key))out.splice(d.starts&&x.start?out.findLastIndex(o=>o.start&&o.start<=x.start)+1:out.length,0,x);
+ return out;
+}
+const chosen=()=>bookOrder().filter(x=>!x.gone&&filled(x));
+// 每章的页数：从它的起始页到下一章之前；目录写明了到第几页的，就到那一页。清空了起始页的章，和前一章平分这一段
+function measure(){
+ const d=courseDraft;if(!d.starts)return;
+ const all=bookOrder(),rows=all.filter(x=>!x.gone&&(x.start||x.key&&x.t.trim()));
+ for(let i=0,j;i<rows.length;i=j){
+   for(j=i+1;j<rows.length&&!rows[j].start;)j++;
+   const x=rows[i],next=rows[j],group=rows.slice(i,j),n=j-i;
+   // 删掉的章仍占着位置，它的页数不会并给前一章。改了页码以后，它不再夹在这两章之间，就不算了
+   const gone=all.slice(all.indexOf(rows[j-1])+1,next?all.indexOf(next):all.length).find(o=>o.gone&&o.start>x.start&&!(next&&o.start>=next.start));
+   const after=gone||next,end=after?after.start:num(d.last)+1,printed=n===1&&x.stop>=x.start&&x.stop<end;
+   const size=!x.start?0:printed?x.stop-x.start+1:end>x.start?end-x.start:end===x.start&&after?1:0;
+   group.forEach((o,k)=>Object.assign(o,size?{pages:Math.max(1,Math.round(size*(k+1)/n)-Math.round(size*k/n)),about:n>1||!x.sure||!(printed||(after?after.sure:d.lastSure))}:{pages:null,about:true}));
+ }
+ // 后面的页码反而更小（分上下册，或者填错了），看不出这一章有多长，先按平均算
+ const sized=rows.filter(x=>x.pages),mean=Math.max(1,Math.round(sum(sized,x=>x.pages)/(sized.length||1)));
+ for(const x of rows)x.pages||=mean;
+ for(const x of d.rows)if(!x.key&&!x.start)Object.assign(x,{pages:x.mine?.pages||null,about:false});
+}
 function courseWizard(){
- const d=courseDraft??={name:'',text:'',read:null,from:'',until:'',rows:[],gone:[],paged:true,total:''};
+ const d=courseDraft??={name:'',text:'',read:null,from:'',until:'',rows:[],paged:true,total:'',starts:false,last:0,lastSure:false};
  openModal({kind:'add-course',id:'toc',title:'添加课程',saveLabel:'识别章节',body:`<div class="form-grid">
  ${field('课程名称','name',d.name,0,'required maxlength="24" autocomplete="off" placeholder="例如 诊断学"')}
  ${field('教材目录','toc',d.text,8,'required spellcheck="false" autocapitalize="off" placeholder="第一章 绪论 1&#10;第二章 发热 9&#10;第三章 疼痛 15"')}
@@ -4167,18 +4300,19 @@ function courseWizard(){
    if(d.read!==d.text){
      const found=C.parseToc(d.text);
      if(!found.rows.length)return errorText('没有认出章节。可以一行写一章，章名后面空一格写页码');
-     // 再识别一次时，手动改过的标题和页数、自己加的和删掉的章都照旧；目录里这一章的字变了，就以新的为准
-     const was=new Map(d.rows.filter(x=>x.key).map(x=>[x.key,x])),same=(x,t)=>x.src===t||x.hole;
-     const rows=found.rows.filter(x=>!d.gone.some(o=>o.key===x.key&&same(o,x.t))).map(x=>{
-       const o=was.get(x.key),keep=o&&same(o,x.t)?o.mine||{}:{};
-       return {...x,src:x.t,id:o?.id||unique('k'),...(keep.t?{t:o.t}:{}),...(keep.pages?{pages:o.pages,about:false}:{}),mine:keep};
+     // 再识别一次时，手动改过的标题和数字、自己加的和删掉的章都照旧；目录里这一章的字变了，就以新的为准
+     const was=new Map(d.rows.filter(x=>x.key).map(x=>[x.key,x]));
+     const rows=found.rows.map(x=>{
+       const o=was.get(x.key),same=!!o&&(o.src===x.t||!!o.hole),keep=same?o.mine||{}:{};was.delete(x.key);
+       return {...x,src:x.t,id:o?.id||unique('k'),gone:same&&!!o.gone,...('t' in keep?{t:keep.t}:{}),...('start' in keep?{start:keep.start,sure:!!keep.start}:{}),...('pages' in keep?{pages:keep.pages,about:false}:{}),mine:keep};
      });
-     Object.assign(d,{read:d.text,rows:[...rows,...d.rows.filter(x=>!x.key&&x.t.trim())],paged:found.paged,total:found.paged?'':d.total});
+     Object.assign(d,{read:d.text,rows:[...rows,...d.rows.filter(x=>!x.key&&filled(x)).map(x=>({...x,pages:x.mine?.pages||null,about:false}))],paged:found.paged,starts:found.starts,total:found.paged?'':d.total},d.lastMine?{}:{last:found.last,lastSure:found.lastSure});
+     measure();
      if(!d.paged&&d.total)shareTotal();
    }
    if(!C.isDate(d.from)){
      // 从手头的课学完后的周一开始；没有在学的课就从今天开始。按每天 20 页估一个学完的日子，都可以改
-     const open=courses.flatMap(chapters).filter(k=>!k.done&&k.due>=day).map(k=>k.due).sort().at(-1),pagesAll=sum(d.rows,x=>num(x.pages));
+     const open=courses.flatMap(chapters).filter(k=>!k.done&&k.due>=day).map(k=>k.due).sort().at(-1),pagesAll=sum(kept(),x=>num(x.pages));
      d.from=open?C.monday(C.add(open,7)):day;
      d.until=C.add(C.monday(C.add(d.from,Math.max(13,pagesAll?Math.ceil(pagesAll/20):55))),6);
    }
@@ -4189,7 +4323,7 @@ function courseWizard(){
 const onShelf=name=>Object.values(store.getState().goals||{}).some(g=>chapters(g).length&&courseName(g)===name);
 // 目录里没有页码时，把全书的页数平均分给没有手动填过的章
 function shareTotal(){
- const d=courseDraft,all=num(d.total),free=d.rows.filter(x=>!x.pages||x.about),n=free.length,rest=Math.max(n,all-sum(d.rows.filter(x=>!free.includes(x)),x=>x.pages));
+ const d=courseDraft,all=num(d.total),rows=kept(),free=rows.filter(x=>!x.pages||x.about),n=free.length,rest=Math.max(n,all-sum(rows.filter(x=>!free.includes(x)),x=>x.pages));
  free.forEach((x,i)=>{
    x.pages=all?Math.max(1,Math.round(rest*(i+1)/n)-Math.round(rest*i/n)):null;x.about=!!all;
    const box=$(`.toc-row[data-row="${x.id}"] .toc-pages`,sheet);
@@ -4202,52 +4336,79 @@ function courseCheck(){
  <div class="toc-dates">${field('开始','from',d.from,0,'type="date" required')}${field('学完','until',d.until,0,'type="date" required')}</div>
  ${d.paged?'':field('全书共几页','total',d.total,0,'type="number" inputmode="numeric" min="1" step="1" placeholder="选填，填了就平均分到每章"')}
  <div class="toc-sum" role="status"></div>
- <div class="toc-rows">${d.rows.map(tocRow).join('')}</div>
+ <div class="toc-rows">${kept().map(tocRow).join('')}</div>
+ ${d.starts?`<div class="toc-last"><span>最后一页</span>${tocNumber(!d.lastSure,'最后一章到第几页','name="last"',d.last)}</div>`:''}
  <button type="button" class="text-btn" data-act="toc-add">${icon('plus')}添加一章</button></div>`});
  modal.dirty=true;paintCourse();
 }
 function courseInput(el){
  const d=courseDraft,row=el.closest('.toc-row');
  if(row){
-   const x=d.rows.find(x=>x.id===row.dataset.row);
-   x.mine={...x.mine,[el.dataset.toc]:true};
-   if(el.dataset.toc==='t')x.t=el.value;
-   else{x.pages=num(el.value)||null;x.about=false;$('.toc-pages',row).classList.remove('about');}
+   const x=d.rows.find(x=>x.id===row.dataset.row),what=el.dataset.toc;
+   if(what==='t')x.t=el.value;
+   else if(what==='start'){x.start=el.validity.valid?num(el.value)||null:null;x.sure=!!x.start;}
+   else{x.pages=num(el.value)||null;x.about=false;}
+   x.mine={...x.mine,[what]:x[what]};                                    // 手填的另存一份：重新识别、换一种页码写法以后还拿得回来
+   if(what!=='t')el.parentNode.classList.remove('about');
  }else if(el.name==='name')d.name=el.value;
  else if(el.name==='toc')d.text=el.value;
  else if(el.name==='from'||el.name==='until')d[el.name]=el.value;
  else if(el.name==='total'){d.total=el.value;shareTotal();}
- if(modal.id==='check'&&el.dataset.toc!=='t')paintCourse();
+ else if(el.name==='last'){const n=num(el.value);Object.assign(d,{last:n,lastSure:!!n,lastMine:!!n});el.parentNode.classList.remove('about');}
+ if(modal.id==='check'){measure();paintCourse(el.matches('.toc-pages input'));}
 }
+// 标「约」的起始页对照过没问题，点一下就算认准了
+sheet.addEventListener('click',e=>{
+ const box=e.target.closest('.toc-pages.about'),row=box?.closest('.toc-row'),d=courseDraft;
+ if(!box||!d?.starts||readOnly)return;
+ if(row){const x=d.rows.find(x=>x.id===row.dataset.row);x.sure=true;x.mine={...x.mine,start:x.start};}else d.lastSure=d.lastMine=true;
+ if(e.target.tagName!=='INPUT')e.preventDefault();                          // 点「约」字只是确认，不弹键盘
+ box.classList.remove('about');measure();paintCourse();
+});
+// 用键盘核对：回车就是认可这个数，跳到下一个带「约」的，不会直接加入计划
+sheet.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing||readOnly||!e.target.matches('.toc-row input,.toc-last input'))return;
+ e.preventDefault();
+ const all=$$('.toc-pages input',sheet),here=$('.toc-pages input',e.target.closest('.toc-row,.toc-last')),box=here.closest('.about');
+ if(box&&e.target===here)box.click();
+ const next=all.slice(all.indexOf(here)+1).find(x=>x.closest('.about'));
+ if(next){next.focus();next.select();}else e.target.blur();
+});
 // 算出每周的量。和手头的课重叠时，一并说出最忙的一周，免得排得太满。
-function paintCourse(){
- const d=courseDraft,out=$('.toc-sum',sheet),n=d.rows.length,all=sum(d.rows,x=>num(x.pages)),about=d.rows.filter(x=>x.about).length;
+function paintCourse(typing=false){
+ const d=courseDraft,out=$('.toc-sum',sheet),rows=chosen(),n=rows.length,all=sum(rows,x=>num(x.pages)),about=d.starts?rows.some(x=>x.start&&!x.sure)||!!d.last&&!d.lastSure:d.paged&&rows.some(x=>x.about);
  if(!C.isDate(d.from)||!C.isDate(d.until)||d.until<d.from){out.innerHTML='<p class="warn">学完的日期要在开始之后</p>';return;}
  const load=new Map(),put=(k,p)=>{const on=C.spread(k,prefs.rest);for(const x of on)if(x>=d.from&&x<=d.until)load.set(x,(load.get(x)||0)+p/on.length);};
- const due=C.layout(d.rows,d.from,d.until,prefs.rest);
+ const due=C.layout(rows,d.from,d.until,prefs.rest);
  const weeks=C.gap(C.monday(d.from),C.monday(d.until))/7+1,days=seq(C.gap(d.from,d.until)+1).filter(i=>!prefs.rest.includes(C.weekday(C.add(d.from,i)))).length||1;
  let other=0;
  for(const k of courses.flatMap(chapters))if(!k.done&&k.due>=d.from&&C.monday(k.due)<=d.until){other+=C.left(k);put(k,C.left(k));}
- d.rows.forEach((x,i)=>put({...due[i],pages:x.pages},num(x.pages)));
+ rows.forEach((x,i)=>put({...due[i],pages:x.pages},num(x.pages)));
  const byWeek=new Map();for(const [x,p] of load)byWeek.set(C.monday(x),[...(byWeek.get(C.monday(x))||[]),p]);
  const busiest=Math.max(0,...[...byWeek.values()].map(xs=>sum(xs)/xs.length));
  // 还空着的占位章。一篇一篇编号的书，带上篇名
- const gaps=d.rows.filter(x=>x.hole&&x.t.trim()===x.src).map(x=>x.hole);
+ const gaps=rows.filter(x=>x.hole&&x.t.trim()===x.src).map(x=>x.hole);
  const run=gaps.filter(Number.isInteger).reduce((a,m)=>{const last=a.at(-1);if(last&&last[1]===m-1)last[1]=m;else a.push([m,m]);return a;},[]).map(([a,b])=>a===b?a:a+'–'+b).join('、');
  const lost=[run&&`第 ${run} 章`,...gaps.filter(x=>typeof x==='string').map(x=>x+' 章')].filter(Boolean).join('、');
- out.innerHTML=`<p><b>${n} 章${all?' · '+fmt(all)+' 页':''}</b><span>共 ${weeks} 周${all?'，每天约 '+fmt(Math.max(1,all/days))+' 页':''}</span></p>
- ${other&&all?`<p class="small${busiest>45?' warn':''}">和手头的课加在一起，最忙的一周每天约 ${fmt(busiest)} 页</p>`:''}
+ // 数字还没打完时先不挑错
+ const placed=rows.filter(x=>x.start),back=!d.starts||typing?null:placed.find((x,i)=>i&&x.start<placed[i-1].start)?.t.trim()||(placed.length&&num(d.last)&&num(d.last)<placed.at(-1).start?'最后一页':'');
+ out.innerHTML=`<p><b>${esc(n)} 章${all?' · '+esc(fmt(all))+' 页':''}</b><span>共 ${esc(weeks)} 周${all?'，每天约 '+esc(fmt(Math.max(1,all/days)))+' 页':''}</span></p>
+ ${other&&all?`<p class="small${busiest>45?' warn':''}">算上其他课，最忙的一周每天约 ${esc(fmt(busiest))} 页</p>`:''}
  ${lost?`<p class="small warn">目录里没有${esc(lost)}，可能漏拍了一页。先占了位置，补上标题就好</p>`:''}
- ${about&&d.paged?'<p class="small">标「约」的页数是推算的，可以对照书改</p>':''}`;
+ ${back?`<p class="small warn">「${esc(back)}」的页码比上一章小，看看是不是填错了</p>`:''}
+ ${about?`<p class="small">${d.starts?'标「约」的请对照目录，对的点一下就行':'标「约」的页数是推算的，可以对照书改'}</p>`:''}
+ <span>${d.starts?'起始页':'页数'}</span>`;
 }
 function saveCourse(){
- const d=courseDraft,rows=d.rows.filter(x=>x.t.trim());
+ const d=courseDraft,rows=chosen(),blank=rows.find(x=>!x.t.trim());
  if(!rows.length)return errorText('至少要有一章');
+ if(blank){$(`.toc-row[data-row="${blank.id}"] input`,sheet).focus();return errorText('这一章还没写章名');}
  if(onShelf(d.name))return errorText('书架上已经有「'+d.name+'」了，可能是在另一台设备上加的');
  if(!C.isDate(d.from)||!C.isDate(d.until)||d.until<d.from)return errorText('学完的日期要在开始之后');
- if(rows.some(x=>x.pages&&!(Number.isInteger(x.pages)&&x.pages>0&&x.pages<1000)))return errorText('页数请填 1 到 999 的整数');
+ const long=rows.find(x=>x.pages&&!(Number.isInteger(x.pages)&&x.pages>0&&x.pages<1000));
+ if(long)return errorText(d.starts?'「'+long.t.trim()+'」算出来有 '+fmt(long.pages)+' 页，检查一下它和下一章的起始页':'页数请填 1 到 999 的整数');
  const id=unique('g'),due=C.layout(rows,d.from,d.until,prefs.rest);
- const krs=rows.map((x,i)=>({id:x.id,t:x.t.trim(),done:false,cur:0,target:0,unit:'',...(x.pages?{pages:x.pages}:{}),...(x.pages&&x.about?{est:true}:{}),...due[i]}));
+ const krs=rows.map((x,i)=>({id:x.id,t:x.t.trim(),done:false,cur:0,target:0,unit:'',...(x.pages?{pages:x.pages}:{}),...(d.starts&&x.start&&x.sure?{at:x.start}:{}),...(x.pages&&x.about?{est:true}:{}),...due[i]}));
  const goal={title:'学完'+d.name,area:'career',why:'',ms:Object.fromEntries(quarters.map(q=>[q,{d:false,t:''}])),krs,order:nextOrder(goals),ink:Math.max(0,INKS.findIndex((_,i)=>!goals.some(g=>g.ink===i)))};
  write(()=>commit('set','goals',id,goal),()=>{courseDraft=null;routeTo('courses',id);toast('已排进计划，'+md(local(krs.at(-1).due))+'前学完');});
 }
@@ -4367,11 +4528,11 @@ function handleClick(e){
   case 'course-toc':courseWizard();break;
   case 'toc-remove':{
     const row=btn.closest('.toc-row'),d=courseDraft,x=d.rows.find(x=>x.id===row.dataset.row);
-    if(x?.key)d.gone.push({key:x.key,src:x.src,hole:x.hole});
-    d.rows=d.rows.filter(o=>o!==x);row.remove();if(!d.paged)shareTotal();paintCourse();break;
+    if(x?.key)x.gone=true;else d.rows=d.rows.filter(o=>o!==x);
+    row.remove();if(!d.paged)shareTotal();measure();paintCourse();break;
   }
   case 'toc-add':{
-    const fresh={id:unique('k'),t:'',pages:null,about:false};
+    const fresh={id:unique('k'),t:'',start:null,sure:false,pages:null,about:false};
     courseDraft.rows.push(fresh);$('.toc-rows',sheet).insertAdjacentHTML('beforeend',tocRow(fresh));
     if(!courseDraft.paged)shareTotal();paintCourse();$('.toc-row:last-child input',sheet).focus();break;
   }
@@ -4430,6 +4591,7 @@ function onChange(e){
  const el=e.target;if(readOnly)return;
  if(el.matches('.cv-pick input')){if(el.files?.[0])takeShot(el.files[0]);el.value='';return;}
  if(el.matches('[data-toc="pages"]')&&!courseDraft.paged&&courseDraft.total){shareTotal();paintCourse();}
+ if(el.matches('[data-toc="start"],.toc-last input'))paintCourse();
  if(el.matches('[data-kr-type]'))changeType(el);
  if(el.matches('input[data-current]')){
    const {id,kr}=el.dataset,v=el.valueAsNumber;
@@ -4504,7 +4666,8 @@ function restoreSheet(draft){
      else if(kind==='manage')manage();
      else if(kind==='habit'&&(!id||habits.some(h=>h.id===id)))habitEditor(id);
      else if(kind==='goal'&&(!id||goals.some(g=>g.id===id)))goalEditor(id);
-     else if(kind==='add-course'&&draft.course){courseDraft=draft.course;if(id==='check')courseCheck();else courseWizard();}
+     else if(kind==='add-course'&&draft.course){courseDraft=draft.course;for(const x of courseDraft.rows)for(const what in x.mine)if(x.mine[what]===true)x.mine[what]=x[what];     // 上一版只记了「改过」，没记改成什么
+     if(id==='check')courseCheck();else courseWizard();}
      else return;
  }
  if(!modal)return;
@@ -4680,7 +4843,7 @@ function yearPoint(i){
 // 这样撤掉「学完」或暂时删空总页数时都不会丢掉读到哪里。
 const chapterNotes=new Map();
 const editDateText=d=>(d.slice(0,4)===day.slice(0,4)?'':d.slice(0,4)+'年')+md(C.local(d));
-function chapterPatch(k,base,{due,p,to,done},when){
+function chapterPatch(k,base,{due,p,at,to,done},when){
  const changes={};
  if(due!==base.due){
    changes.due=due;
@@ -4688,6 +4851,7 @@ function chapterPatch(k,base,{due,p,to,done},when){
    if(done&&k.done&&!C.isDate(k.doneAt))changes.doneAt=C.doneOn(k);
  }
  if(p!==C.pages(base)){changes.pages=p;if(k.est)changes.est=false;}
+ if(at!==C.bookStart(base))changes.at=at;
  if(done!==!!base.done||(!done&&to!==C.readThrough(base))){
    const current={...k,...changes};
    if(!C.pages(current)){
@@ -4698,10 +4862,15 @@ function chapterPatch(k,base,{due,p,to,done},when){
  }
  return changes;
 }
+// 起始页可以清空；填错时先按原来的算，保存时再提醒。
+const badStart=el=>el.validity.badInput||!!el.value&&!C.bookStart({at:el.valueAsNumber});
 function chapterEdits(form){
  const e=form.elements,p=Number.isSafeInteger(e.pages.valueAsNumber)&&e.pages.valueAsNumber>0?e.pages.valueAsNumber:C.pages(modal.base);
- const cursor=num(e.cursor.value),done=e.learned.value==='1'||!!p&&cursor>=p;
- return {due:e.due.value,p,to:done?p:Math.min(p,cursor),done};
+ const at=badStart(e.at)?C.bookStart(modal.base):num(e.at.value);
+ // 页数以前改短过，再改长时，原来读到的位置要一起回来；自己挪过位置的，以挪的为准
+ const set=num(e.cursor.value),cursor=set===num(e.cursor.dataset.was)?Math.max(set,C.readThrough({...modal.base,pages:p,done:false})):set;
+ const done=e.learned.value==='1'||!!p&&cursor>=p;
+ return {due:e.due.value,p,at,to:done?p:Math.min(p,cursor),done};
 }
 function chapterTrail(k){
  const r=C.reviewState(k),steps=r?.total??C.STEPS.length,step=r?.step??0;
@@ -4712,15 +4881,23 @@ function chapterTrail(k){
  ${r?.hist.length?`<ul class="ch-history">${r.hist.map(([d,grade])=>`<li><time datetime="${esc(d)}">${esc(editDateText(d))}</time><b>${esc(C.GRADES[grade])}</b></li>`).join('')}</ul>`:''}`;
 }
 function paintChapter(){
- const form=$('form',sheet),e=form.elements,{p,to,done,due}=chapterEdits(form);
+ const form=$('form',sheet),e=form.elements,{p,at,to,done,due}=chapterEdits(form);
  const slider=e.to;
+ // 滑杆记录的是读完的页数。没填起始页时只报页数，不猜书上的位置。
+ const n=at?at+Math.max(0,to-1):to;
+ const about=modal.base.est&&p===C.pages(modal.base)?'约 ':' ',box=$('.ch-position',form),page=$('.ch-page',box),[before,after]=$$('span',box);
+ before.textContent=!p?'页数待定':!at?'本章已读':to?'读到第':'从第';
+ after.textContent=!p?'':at&&!to?'页起':'页';
+ $('small',box).textContent=!p||to>=p?'':(to?'剩'+about+(p-to):'共'+about+p)+' 页';
+ page.hidden=!p;page.dataset.page=n;if(document.activeElement!==page)page.value=n;
+ page.style.width=Math.max(1,page.value.length)+'ch';
  slider.max=String(p||1);slider.value=String(to);slider.disabled=readOnly||!p;
- slider.setAttribute('aria-valuetext',p?`读到第 ${to} 页，共 ${p} 页`:'页数待定');
  slider.style.setProperty('--read-pct',(p?to/p*100:0)+'%');
  $('.ch-slider',form).hidden=!p;
  $('[data-ch-step="-1"]',form).disabled=readOnly||to<=0;
  $('[data-ch-step="1"]',form).disabled=readOnly||to>=p;
- $('.ch-position',form).innerHTML=p?`读到第 <b>${esc(to)}</b> 页<span>，共 ${esc(p)} 页</span>`:'页数待定';
+ const said=p?`${before.textContent} ${n} ${after.textContent} ${$('small',box).textContent}`.trim():'页数待定';
+ $('.ch-said',form).textContent=said;slider.setAttribute('aria-valuetext',said);
  const toggle=$('[data-ch-done]',form);
  toggle.setAttribute('aria-pressed',String(done));
  toggle.setAttribute('aria-label',readOnly?(done?'已学完':'未学完'):(done?'撤销学完':'学完这一章'));
@@ -4732,8 +4909,15 @@ function paintChapter(){
    if(trail.dataset.stamp!==stamp){trail.dataset.stamp=stamp;trail.innerHTML=chapterTrail({...base,...changes});}
  }
 }
+// 点一下大数字，直接填书上的页码。没打完的、不在这一章里的数先不理会，离开输入框时恢复原来的。
+// 读过了头、填到后一章里去的，算这一章学完；超出太多就当是打错了
+function typeChapterPage(el,leaving=false){
+ const {p,at}=chapterEdits(el.form),n=/^\s*\d+\s*$/.test(el.value)?Number(el.value):NaN,to=at?n-at+1:n;
+ if(to>=0&&(to<=p||leaving&&to<=p+30)){adjustChapter(el.form,Math.min(to,p));modal.typed=at?n:0;}else if(leaving)paintChapter();
+ el.style.width=Math.max(1,el.value.length)+'ch';
+}
 function adjustChapter(form,to){
- const {p}=chapterEdits(form),e=form.elements;
+ const {p}=chapterEdits(form),e=form.elements;modal.typed=0;
  const done=p&&to>=p;
  if(!done)e.cursor.value=String(Math.max(0,to));
  e.learned.value=done?'1':'0';
@@ -4789,9 +4973,9 @@ function openChapter(gid,kid){
  const body=`<div class="ch-card">
  <div class="ch-heading">${cover(g)}<div class="fill"><h3>${esc(k.t||'未命名章节')}</h3></div></div>
  <section class="ch-reader" aria-label="阅读进度">
- <div class="between"><output class="ch-position" for="ch-to" aria-live="polite"></output>
+ <div class="between"><label class="ch-position"><span aria-hidden="true"></span><input class="ch-page" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="直接填读到第几页"${readOnly?' readonly':''}><span aria-hidden="true"></span><small aria-hidden="true"></small></label><output class="sr-only ch-said" for="ch-to" aria-live="polite"></output>
  <button class="ch-finish" type="button" data-ch-done${locked}></button></div>
- <input type="hidden" name="learned" value="${k.done?'1':'0'}"><input type="hidden" name="cursor" value="${esc(cursor)}">
+ <input type="hidden" name="learned" value="${k.done?'1':'0'}"><input type="hidden" name="cursor" value="${esc(cursor)}" data-was="${esc(cursor)}">
  <div class="ch-slider">
  <button type="button" data-ch-step="-1" aria-label="少读一页">${icon('minus')}</button>
  <input type="range" name="to" id="ch-to" min="0" step="1" max="${esc(total||1)}" value="${esc(C.readThrough(k))}" aria-label="读到第几页">
@@ -4802,7 +4986,8 @@ function openChapter(gid,kid){
  ${prefs.review?'<section class="ch-trail"></section>':''}
  <div class="ch-plan">
  ${field('计划完成日','due',k.due,0,'type="date" required'+locked)}
- ${field('本章总页数','pages',total||'',0,'type="number" inputmode="numeric" min="1" step="1" placeholder="待定"'+(total?' required':'')+locked)}
+ ${field('书上起始页','at',C.bookStart(k)||'',0,'type="number" inputmode="numeric" min="1" step="1" placeholder="选填"'+locked)}
+ ${field('本章页数','pages',total||'',0,'type="number" inputmode="numeric" min="1" step="1" placeholder="待定"'+(total?' required':'')+locked)}
  </div></div>`;
  openModal({kind:'chapter',id:gid,kid,base:k,noteKey,lastNote,title:courseName(g),body,saveLabel:'保存',save:readOnly?null:(form,_,quiet)=>saveChapter(form,!!quiet)});
  if(!readOnly){
@@ -4813,8 +4998,10 @@ function openChapter(gid,kid){
 }
 // 章节卡不用点保存：关掉、切到别的页面或退到后台时，改动都会存下。只有日期或页数填错时才停下来问。
 function saveChapter(form,quiet){
+ const typing=document.activeElement;
+ if(!quiet&&typing?.matches('.ch-page')&&form.contains(typing))typeChapterPage(typing,true);      // 手机上键盘还开着就点了按钮，输入框没有先失去焦点
  const m=modal,{id:gid,kid,base,noteKey}=m,edits=chapterEdits(form),when=day,e=form.elements;
- const wrong=!C.isDate(edits.due)?'请填写有效的计划完成日':e.pages.value&&!(Number.isSafeInteger(e.pages.valueAsNumber)&&e.pages.valueAsNumber>0)?'请填写有效的页数':'';
+ const wrong=!C.isDate(edits.due)?'请填写有效的计划完成日':e.pages.value&&!(Number.isSafeInteger(e.pages.valueAsNumber)&&e.pages.valueAsNumber>0)?'请填写有效的页数':badStart(e.at)?'请填写有效的起始页':'';
  if(wrong){if(!quiet)errorText(wrong);return false;}
  const changed=Object.keys(chapterPatch(base,base,edits,when)).length;
  flushChapter();
@@ -4831,7 +5018,7 @@ function saveChapter(form,quiet){
    const now=store.getState().goals?.[gid]?.krs?.find(x=>x.id===kid);
    if(now){
      // 存下以后以新进度为准，接着改也不会把刚才的内容盖回去。
-     m.base=now;
+     m.base=now;e.cursor.dataset.was=C.readThrough({...now,done:false});
      if(m===modal&&JSON.stringify(chapterEdits(form))===JSON.stringify(edits))m.dirty=false;
      if(C.readOn(now,when)>before)creditReading();
    }
@@ -4846,7 +5033,7 @@ sheet.addEventListener('click',event=>{
  const form=button.form,{p,to,done}=chapterEdits(form),e=form.elements;
  if(button.hasAttribute('data-ch-done')){
    if(done)e.cursor.value=String(Math.max(0,Math.min(num(e.cursor.value),p-1)));
-   e.learned.value=done?'0':'1';paintChapter();
+   e.learned.value=done?'0':'1';modal.typed=0;paintChapter();
  }else adjustChapter(form,to+Number(button.dataset.chStep));
  modal.dirty=true;modal.leaving=false;$('.form-error',sheet).textContent='';
 });
@@ -4856,8 +5043,17 @@ sheet.addEventListener('input',event=>{
  if(modal?.kind==='chapter'){
    if(el.name==='note')stageChapterNote(event.isComposing);
    else if(el.name==='to')adjustChapter(el.form,el.valueAsNumber);
-   else if(el.name==='pages'||el.name==='due')paintChapter();
+   else if(el.matches('.ch-page'))typeChapterPage(el);
+   else if(el.name==='at'&&modal.typed&&!badStart(el)){                      // 先填了读到第几页，再改起始页：填的那一页不变
+     const {p,at}=chapterEdits(el.form),n=modal.typed,to=n-at+1;
+     if(at&&to>=0&&to<=p){adjustChapter(el.form,to);modal.typed=n;}else paintChapter();
+   }else if(el.name==='pages'||el.name==='at'||el.name==='due')paintChapter();
  }else if(modal?.kind==='date'&&el.name==='d')paintDateEditor();
+});
+sheet.addEventListener('focusin',event=>{if(event.target.matches('.ch-page')&&!readOnly)event.target.select();});
+sheet.addEventListener('focusout',event=>{
+ const el=event.target;
+ if(modal?.kind==='chapter'&&el.matches('.ch-page')&&!readOnly){typeChapterPage(el,true);el.value=el.dataset.page;el.style.width=Math.max(1,el.value.length)+'ch';}
 });
 sheet.addEventListener('compositionend',event=>{
  if(modal?.kind==='chapter'&&!readOnly&&event.target.name==='note')stageChapterNote();
@@ -5256,7 +5452,7 @@ function recallChapter({g,k},phase,grade){
  const title=String(k.t||''),parts=title.match(/^(第[一二三四五六七八九十百零〇两\d]+章)[\s　、.：:]*(.+)$/);
  const note=String(k.note||'').trim();
  return `${recallArt([g])}<div class="rc-text">
- <p class="rc-byline">${esc(courseName(g))}${parts?' · '+esc(parts[1]):''}</p>
+ <p class="rc-byline">${esc(courseName(g))}${parts?' · '+esc(parts[1]):''}${C.bookStart(k)&&pages(k)?` · <span>${pageSpan(k,1,pages(k))}</span>`:''}</p>
  <h2 id="recall-title" tabindex="-1" autofocus>${esc(parts?.[2]||title||'未命名章节')}</h2>
  ${phase==='front'?'<p class="rc-prompt">先合上书，想一想这一章讲了什么</p>':
  phase==='rate'?'<p class="rc-prompt">还记得多少？</p>':
