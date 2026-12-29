@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-build="40d8789b8a">
+<html lang="zh-CN" data-build="16af88b673">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aidUbyWoJt4YFPLf5WLSKKXp1yW7pptCBVAb+syNQ0w=' 'sha256-rKJFd/k2kmETKcVBggAnhMeM6KSZiR8Pnu+2tL8wJtc=' 'sha256-ic3jQgRjWCoCuxUlEztpuCildkpdIHkvCOWEuZVulsI=' 'sha256-yiEMYVUEQ5lIXraDsYn35zz29DrZNHMtWGtGEuszsK4='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aidUbyWoJt4YFPLf5WLSKKXp1yW7pptCBVAb+syNQ0w=' 'sha256-8sF4gw1amzg5pEnyOkZ1MTGORmpKqcumb3SdHIoGhM0=' 'sha256-ic3jQgRjWCoCuxUlEztpuCildkpdIHkvCOWEuZVulsI=' 'sha256-1T4gaJbxgRJis9VZ53A+3jkhHN1GiLN9qFI1tq/M90E='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>2027 年度计划</title>
@@ -1568,6 +1568,12 @@ function spread(k, rest) {
 }
 const coursesOf = state => docs(state.goals).filter(g => !LISTS.includes(g.id) && (g.krs || []).some(isChapter));
 
+/* ---------- 计划从哪天到哪天 ---------- */
+/** 打卡、连续天数和全年记录都按这一段算。2026 年最后四天和元旦在同一周，记录并进 1 月。 */
+const BEGIN = '2026-12-28', FINISH = '2027-12-31';
+const inPlan = day => day >= BEGIN && day <= FINISH;
+const monthDays = m => { const out = [], end = key(new Date(2027, m, 0)); for (let d = m === 1 ? BEGIN : key(new Date(2027, m - 1, 1)); d <= end; d = add(d, 1)) out.push(d); return out; };
+
 /* ---------- 学习期：把排了章节的日子聚成一段一段 ---------- */
 /** 相邻两个有章节的周之间空了 5 周以上，就算两段。寒假这段是 1.4–3.31；暑假再加新课会自动成为下一段。 */
 function seasons(courses) {
@@ -1720,7 +1726,10 @@ function dayPlan(state, today) {
       const next = queues.map(q => [q, q.list.find(k => !items.some(x => x.k.id === k.id && x.g.id === q.g.id))]).filter(([, k]) => k).map(([q, k]) => [q, k, Math.max(1, pages(k) - before(k))]).sort((x, y) => x[2] - y[2])[0];
       if (next && total + next[2] <= quota * 1.4 + 2) items.push(item(next[0].g, next[1], before(next[1]) + 1, Math.max(pages(next[1]), 1), day));
     }
-    if (!items.length) { const q = order[0], k = q.list[0], start = before(k); items.push(item(q.g, k, start + 1, pages(k) || 1, day)); }
+    if (!items.length) {                                                       // 每天只排几页的那几周：短章整章读完，长章每天读 5 页，不在第一天全压上来
+      const q = order[0], k = q.list[0], start = before(k), p = Math.max(1, pages(k)), rest = p - start;
+      items.push(item(q.g, k, start + 1, rest >= (start ? 10 : 12) ? start + Math.max(5, Math.round(quota)) : p, day));
+    }
   }
   // 当天提前读了别的章，也放进清单，方便查看和撤销
   for (const g of courses) for (const k of chaptersOf(g)) if (!items.some(x => x.k.id === k.id && x.g.id === g.id) && readOn(k, base) > 0) items.push({...item(g, k, before(k) + 1, readThrough(k, base), base), bonus: true});
@@ -1771,7 +1780,7 @@ function reviews(state, day, cap = 6) {
   return {list, done, waiting: due.length - list.length, tomorrow: Math.min(cap, due.length - list.length + soon.filter(x => x.r.next <= tomorrow).length + done.filter(x => x.r.next && x.r.next <= tomorrow).length), learned, mastered, next: soon.map(x => x.r.next).sort()[0] || null};
 }
 /** 假设按计划学完、每次都记得，推算以后每天要复习几章。返回 {日期: 章数}。 */
-function reviewForecast(state, day, cap = 6, until = '2027-12-31') {
+function reviewForecast(state, day, cap = 6, until = FINISH) {
   const queue = [];
   for (const g of coursesOf(state)) for (const k of chaptersOf(g)) {
     const r = reviewState(k);
@@ -2156,10 +2165,10 @@ function layout(list, from, to, rest = []) {
 /* ---------- 全年：每周做成了几件事 ---------- */
 /** 单位统一是「件」：学完一章、复习一章、打一次卡各算一件。过去的周用实际，之后的周用计划。 */
 function year(state, day, cap = 6) {
-  const first = '2026-12-28', last = '2027-12-31', weeks = [], habits = docs(state.habits), forecast = prefs(state).review ? reviewForecast(state, day, cap) : {};
+  const first = BEGIN, last = FINISH, weeks = [], habits = docs(state.habits), forecast = prefs(state).review ? reviewForecast(state, day, cap) : {};
   const cs = coursesOf(state).flatMap(chaptersOf);
   for (let a = first; a <= last; a = add(a, 7)) {
-    const b = add(a, 6), has = d => d >= a && d <= b && d >= '2027-01-01' && d <= last;
+    const b = add(a, 6), has = d => d >= a && d <= b && inPlan(d);
     const learned = cs.filter(k => k.done && has(doneOn(k)) && doneOn(k) <= day).length;
     const reviewed = sum(cs, k => entries(k.rv).filter(([d]) => has(d) && d <= day).length);
     const checked = sum(habits, h => entries(h.days).filter(([d, v]) => v === 1 && has(d) && d <= day).length);
@@ -2301,7 +2310,7 @@ function boxOf(part, w) {
 }
 
 const api = {key, local, add, gap, weekday, monday, isDate, isChapter, pages, bookStart, doneOn, readThrough, readBefore, readOn, left, setRead, toggleDone, chaptersOf, coursesOf, prefs, spread, seasons, term, dayPlan,
-  STEPS, GRADES, reviewState, reviews, reviewForecast, replan, applyReplan, undoReplan, parseToc, layout, cnNumber, findBook, straighten, shrink, year, quarterOf, focus, dates, mode, LISTS};
+  STEPS, GRADES, reviewState, reviews, reviewForecast, replan, applyReplan, undoReplan, parseToc, layout, cnNumber, findBook, straighten, shrink, year, quarterOf, focus, dates, mode, LISTS, BEGIN, FINISH, inPlan, monthDays};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlanCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2976,7 +2985,7 @@ let modal=null,actionToConfirm=null,returnFocus=null,flash='',writeQueue=Promise
 const weekOrder=new Map();
 const reviewDraft=new Map(),saveTimers=new Map(),saveFailures=new Set();
 let reviewBusy=0,saveNotice='';
-const curr=k=>k.habit?Object.entries(state.habits?.[k.habit]?.days||{}).filter(([d,v])=>d.startsWith('2027-')&&v===1).length:num(k.cur);
+const curr=k=>k.habit?Object.entries(state.habits?.[k.habit]?.days||{}).filter(([d,v])=>C.inPlan(d)&&v===1).length:num(k.cur);
 const progress=g=>(g.krs||[]).length?average(g.krs.map(k=>num(k.target)>0?cap(curr(k)/num(k.target)):Number(!!k.done))):average(milestones(g).map(q=>Number(!!g.ms[q].d)));
 function refresh(){
  state=store.getState();
@@ -3157,15 +3166,15 @@ function yearDetail(i){
 
 function streak(){
  let run=0,longest=0,hits=0,checks=0,cur=0;
- const last=Math.min(364,distance(new Date(2027,0,1),today));
+ const last=Math.min(C.gap(C.BEGIN,C.FINISH),C.gap(C.BEGIN,day));
  for(let i=0;i<=last;i++){
-   const date=key(new Date(2027,0,i+1));
+   const date=C.add(C.BEGIN,i);
    const n=habits.filter(h=>h.days?.[date]===1).length;
    if(n){run++;hits++;checks+=n;}else run=0;
    longest=Math.max(longest,run);
    if(i===last-1||i===last&&n)cur=run;
  }
- return {cur:today.getFullYear()===2027?cur:0,longest,hits,checks};
+ return {cur:C.inPlan(day)?cur:0,longest,hits,checks};
 }
 function chapterTitle(k){
  const match=String(k.t||'').match(/^第([一二三四五六七八九十百零〇两\d]+)章[\s　、.：:]*(.+)$/);
@@ -3281,10 +3290,10 @@ function weekCard(w){
 }
 function habitCard(){
  const total=habits.filter(h=>h.days?.[day]===1).length;
- const inside=today.getFullYear()===2027,allowed=!readOnly&&inside;
+ const inside=C.inPlan(day),allowed=!readOnly&&inside;
  const week=seq(7).map(i=>C.add(C.monday(day),i));
  const tag=allowed?'button':'div';
- return `<section class="card habit-card"><div class="sect"><div class="row"><h2>今日打卡</h2><span class="tally">${inside?total+' / '+habits.length:today.getFullYear()<2027?'1 月 1 日开始':'已结束'}</span></div>
+ return `<section class="card habit-card"><div class="sect"><div class="row"><h2>今日打卡</h2><span class="tally">${inside?total+' / '+habits.length:day<C.BEGIN?md(local(C.BEGIN))+'开始':'已结束'}</span></div>
  <div class="row tight"><button class="text-btn subtle" data-act="heat">${inside&&streak().cur>1?`连续 ${streak().cur} 天`:'全年记录'}${icon('right')}</button>
  ${readOnly?'':smallButton('manage','manage','管理习惯','','edge')}</div></div>
  
@@ -3333,7 +3342,7 @@ function groupToday(g,list,initial){
  <span class="remain">${done===ks.length?'<span class="green">已学完</span>':done+' / '+ks.length+' 章'}</span>${chevron()}</button>
  ${open?`<div class="items">${listHTML}${ks.length>4?`<button class="more text-btn" ${foldAttrs(id+'-more',more)}>${more?'收起章节':'展开其余 '+(ks.length-4)+' 章'} ${chevron()}</button>`:''}</div>`:''}</div>`;
 }
-const forecastDate=d=>(d.getFullYear()!==2027?d.getFullYear()+'年':'')+md(d);
+const forecastDate=d=>(C.inPlan(key(d))?'':d.getFullYear()+'年')+md(d);
 // 没法推算完成日时，原因只在第一组说一次。还没开始学的话，燃起图里已经说过了
 function dueProjection({eta,due,unknown,finished,slow},repeated){
  if(finished||(!eta&&(repeated||firstWeek)))return '';
@@ -3680,8 +3689,7 @@ function numeric(g,k){
  <span class="muted">/ ${num(k.target)} ${esc(k.unit)}</span>${manual?smallButton('plus','plus','增加'+k.t,attrs):''}</div></div>`;
 }
 function yearDays(m){
- const length=new Date(2027,m,0).getDate();
- return Array.from({length},(_,i)=>{const d=new Date(2027,m-1,i+1),list=habits.filter(h=>h.days?.[key(d)]===1);return {d,list};});
+ return C.monthDays(m).map(k=>({d:local(k),list:habits.filter(h=>h.days?.[k]===1)}));
 }
 function heatmap(){
  const y=seq(12).map(i=>yearDays(i+1)),{cur,longest,hits,checks}=streak();
@@ -3732,15 +3740,15 @@ function goalsPage(){
 }
 // 月末复盘直接读完成日期，并把打卡与阅读放在同一条日期轴上。
 function monthlyDigest(m){
- const days=yearDays(m),all=courses.flatMap(chapters);
- const ks=all.filter(k=>k.done&&doneOn(k).slice(0,7)==='2027-'+pad(m)&&doneOn(k)<=day);
- const counts=days.map(({d,list})=>({p:key(d)<=day?sum(all,k=>C.readOn(k,key(d))):0,n:list.length}));
+ const days=yearDays(m),from=key(days[0].d),to=key(days.at(-1).d),all=courses.flatMap(chapters);
+ const ks=all.filter(k=>k.done&&doneOn(k)>=from&&doneOn(k)<=to&&doneOn(k)<=day);
+ const counts=days.map(({d,list})=>({d,p:key(d)<=day?sum(all,k=>C.readOn(k,key(d))):0,n:list.length}));
  const max=Math.max(1,...counts.map(x=>x.p));
  const y=days.filter(x=>x.list.length).length,p=sum(counts,x=>x.p);
  return {p,n:ks.length,y,html:`<section class="digest">
  <div class="statline"><span>学完 <b>${ks.length}</b> 章</span><span>阅读 <b>${fmt(p)}</b> 页</span><span>打卡 <b>${y}</b> 天</span></div>
- <div class="micro-month" role="img" aria-label="每日阅读量与打卡记录">${counts.map(({p,n},i)=>`<span title="${m}月${i+1}日，${p} 页，打卡 ${n} 次"><i style="height:${p?Math.max(3,Math.round(p/max*40)):2}px"></i><b class="${n?'hit':''}"></b></span>`).join('')}</div>
- <div class="between"><small>${m}月1日</small><small>柱高为页数，圆点为打卡</small><small>${days.length}日</small></div>
+ <div class="micro-month" role="img" aria-label="每日阅读量与打卡记录">${counts.map(({d,p,n})=>`<span title="${md(d)}，${p} 页，打卡 ${n} 次"><i style="height:${p?Math.max(3,Math.round(p/max*40)):2}px"></i><b class="${n?'hit':''}"></b></span>`).join('')}</div>
+ <div class="between"><small>${md(days[0].d)}</small><small>柱高为页数，圆点为打卡</small><small>${days.at(-1).d.getDate()}日</small></div>
  </section>`};
 }
 function reviewPage(){
@@ -4821,7 +4829,7 @@ function readChapter(btn,id,kr){
 }
 // 今天读了书，和课程关联的习惯（提前学新课）就算打过卡。自己取消过的当天不再补。
 function creditReading(){
- if(readOnly||today.getFullYear()!==2027||!courses.some(g=>chapters(g).some(k=>C.readOn(k,day)>0)))return;
+ if(readOnly||!C.inPlan(day)||!courses.some(g=>chapters(g).some(k=>C.readOn(k,day)>0)))return;
  const when=day,due=habits.filter(h=>(Object.hasOwn(LISTS,h.goal)||courses.some(g=>g.id===h.goal))&&h.days?.[when]===undefined);
  if(due.length)write(async()=>{for(const h of due)if(await commit('patch','habits',h.id,{days:{[when]:1}})===false)return false;},()=>toast('「'+due[0].name+'」也打上卡了'),true);
 }
@@ -5122,8 +5130,8 @@ function restoreEditFields(draft){
 const rpDays='一二三四五六日';
 const rpSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const rpPrefs=p=>({rest:[...new Set(p.rest)].sort(),review:p.review,cap:Math.min(10,Math.max(3,p.cap))});
-const rpDate=d=>(d.slice(0,4)==='2027'?'':d.slice(0,4)+'年')+md(local(d));
-const rpStamp=d=>(d.slice(0,4)==='2027'?'':d.slice(2,4)+'.')+stamp(local(d));
+const rpDate=d=>(C.inPlan(d)?'':d.slice(0,4)+'年')+md(local(d));
+const rpStamp=d=>(C.inPlan(d)?'':d.slice(2,4)+'.')+stamp(local(d));
 const rpActive=()=>modal?.kind==='replan'||modal?.kind==='settings';
 function planDraft(){
  return rpActive()?JSON.parse(JSON.stringify(modal.plan)):null;
